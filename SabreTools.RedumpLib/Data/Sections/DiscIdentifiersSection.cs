@@ -38,17 +38,8 @@ namespace SabreTools.RedumpLib.Data.Sections
         [JsonConverter(typeof(YesNoConverter))]
         public YesNo? EDC { get; set; }
 
-        /// <remarks>Single page field called `layerbreaks`</remarks>
-        [JsonProperty(PropertyName = "layerbreaks_1", NullValueHandling = NullValueHandling.Ignore)]
-        public long Layerbreak { get; set; }
-
-        /// <remarks>Single page field called `layerbreaks`</remarks>
-        [JsonProperty(PropertyName = "layerbreaks_2", NullValueHandling = NullValueHandling.Ignore)]
-        public long Layerbreak2 { get; set; }
-
-        /// <remarks>Single page field called `layerbreaks`</remarks>
-        [JsonProperty(PropertyName = "layerbreaks_3", NullValueHandling = NullValueHandling.Ignore)]
-        public long Layerbreak3 { get; set; }
+        [JsonProperty(PropertyName = "layerbreaks", NullValueHandling = NullValueHandling.Ignore)]
+        public long[]? Layerbreaks { get; set; }
 
         [JsonProperty(PropertyName = "disc_id", NullValueHandling = NullValueHandling.Ignore)]
         public string? DiscID { get; set; }
@@ -58,6 +49,52 @@ namespace SabreTools.RedumpLib.Data.Sections
 
         [JsonProperty(PropertyName = "universal_hash", NullValueHandling = NullValueHandling.Ignore)]
         public string? UniversalHash { get; set; }
+
+        #region Layerbreak Auto-Properties
+
+        [JsonIgnore]
+        public long Layerbreak
+        {
+            get
+            {
+                return Layerbreaks is not null && Layerbreaks.Length > 0 ? Layerbreaks[0] : default;
+            }
+            set
+            {
+                Layerbreaks ??= new long[3];
+                Layerbreaks[0] = value;
+            }
+        }
+
+        [JsonIgnore]
+        public long Layerbreak2
+        {
+            get
+            {
+                return Layerbreaks is not null && Layerbreaks.Length > 1 ? Layerbreaks[1] : default;
+            }
+            set
+            {
+                Layerbreaks ??= new long[3];
+                Layerbreaks[1] = value;
+            }
+        }
+
+        [JsonIgnore]
+        public long Layerbreak3
+        {
+            get
+            {
+                return Layerbreaks is not null && Layerbreaks.Length > 2 ? Layerbreaks[2] : default;
+            }
+            set
+            {
+                Layerbreaks ??= new long[3];
+                Layerbreaks[2] = value;
+            }
+        }
+
+        #endregion
 
         public object Clone()
         {
@@ -72,9 +109,7 @@ namespace SabreTools.RedumpLib.Data.Sections
                 InternalSerial = this.InternalSerial,
                 VolumeLabel = this.VolumeLabel,
                 EDC = this.EDC,
-                Layerbreak = this.Layerbreak,
-                Layerbreak2 = this.Layerbreak2,
-                Layerbreak3 = this.Layerbreak3,
+                Layerbreaks = this.Layerbreaks?.Clone() as long[],
                 DiscID = this.DiscID,
                 DiscKey = this.DiscKey,
                 UniversalHash = this.UniversalHash,
