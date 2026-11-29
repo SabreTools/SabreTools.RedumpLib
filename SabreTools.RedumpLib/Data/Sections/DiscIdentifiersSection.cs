@@ -24,7 +24,7 @@ namespace SabreTools.RedumpLib.Data.Sections
         [JsonProperty(PropertyName = "error_count", NullValueHandling = NullValueHandling.Ignore)]
         public string? ErrorCount { get; set; }
 
-        /// <remarks>Should be in YYYY-MM-DD format</remarks>
+        /// <remarks>Should be in YYYY-MM-DD or YYYY-MM format</remarks>
         [JsonProperty(PropertyName = "exe_date", NullValueHandling = NullValueHandling.Ignore)]
         public string? EXEDate { get; set; }
 
