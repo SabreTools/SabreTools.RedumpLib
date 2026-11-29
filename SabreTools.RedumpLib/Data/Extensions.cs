@@ -54,7 +54,7 @@ namespace SabreTools.RedumpLib.Data
                 case MediaType.DVD5:
                 case MediaType.DVD9:
                     // 2-layer
-                    if (info.DiscIdentifiers.Layerbreak != default)
+                    if (info.DiscIdentifiers.Layerbreak1 != default)
                         info.DiscIdentity.Media = MediaType.DVD9;
 
                     // 1-layer
@@ -81,13 +81,13 @@ namespace SabreTools.RedumpLib.Data
                         info.DiscIdentity.Media = MediaType.BD100;
 
                     // 2-layer
-                    else if (info.DiscIdentifiers.Layerbreak != default && info.DumpMetadata.PICIdentifier == "BDU")
+                    else if (info.DiscIdentifiers.Layerbreak1 != default && info.DumpMetadata.PICIdentifier == "BDU")
                         info.DiscIdentity.Media = MediaType.BD66;
-                    else if (info.DiscIdentifiers.Layerbreak != default && size > 50_050_629_632)
+                    else if (info.DiscIdentifiers.Layerbreak1 != default && size > 50_050_629_632)
                         info.DiscIdentity.Media = MediaType.BD66;
-                    else if (info.DiscIdentifiers.Layerbreak != default && system == PhysicalSystem.SonyPlayStation5)
+                    else if (info.DiscIdentifiers.Layerbreak1 != default && system == PhysicalSystem.SonyPlayStation5)
                         info.DiscIdentity.Media = MediaType.BD66;
-                    else if (info.DiscIdentifiers.Layerbreak != default)
+                    else if (info.DiscIdentifiers.Layerbreak1 != default)
                         info.DiscIdentity.Media = MediaType.BD50;
 
                     // 1-layer
@@ -104,7 +104,7 @@ namespace SabreTools.RedumpLib.Data
                 case MediaType.HDDVDSL:
                 case MediaType.HDDVDDL:
                     // 2-layer
-                    if (info.DiscIdentifiers.Layerbreak != default)
+                    if (info.DiscIdentifiers.Layerbreak1 != default)
                         info.DiscIdentity.Media = MediaType.HDDVDDL;
 
                     // 1-layer
@@ -115,7 +115,7 @@ namespace SabreTools.RedumpLib.Data
                 case MediaType.UMDSL:
                 case MediaType.UMDDL:
                     // 2-layer
-                    if (info.DiscIdentifiers.Layerbreak != default)
+                    if (info.DiscIdentifiers.Layerbreak1 != default)
                         info.DiscIdentity.Media = MediaType.UMDDL;
 
                     // 1-layer

@@ -253,7 +253,7 @@ namespace SabreTools.RedumpLib.Tools
                     section.Media.ToPhysicalMediaType(),
                     dumpMetadata?.PICIdentifier,
                     size,
-                    discIdentifiers?.Layerbreak,
+                    discIdentifiers?.Layerbreak1,
                     discIdentifiers?.Layerbreak2,
                     discIdentifiers?.Layerbreak3),
                 1);
@@ -301,7 +301,7 @@ namespace SabreTools.RedumpLib.Tools
             AddIfExists(output, Template.VolumeLabelField, section.VolumeLabel, 1);
             if (section.EDC is not null && section.EDC != YesNo.NULL)
                 AddIfExists(output, Template.EDCField, section.EDC.LongName(), 1);
-            AddIfExists(output, Template.LayerbreakField, section.Layerbreak, 1);
+            AddIfExists(output, Template.LayerbreakField, section.Layerbreak1, 1);
             AddIfExists(output, $"{Template.LayerbreakField} 2", section.Layerbreak2, 1);
             AddIfExists(output, $"{Template.LayerbreakField} 3", section.Layerbreak3, 1);
             AddIfExists(output, Template.DiscIDField, section.DiscID, 1);
@@ -360,7 +360,7 @@ namespace SabreTools.RedumpLib.Tools
             }
 
             // If we have a dual-layer disc or a UMD
-            else if (discIdentifiers.Layerbreak != default || mediaType == PhysicalMediaType.UMD)
+            else if (discIdentifiers.Layerbreak1 != default || mediaType == PhysicalMediaType.UMD)
             {
                 AddIfExists(output, $"Layer 0 {Template.MasteringCodeField}", section.Layer0MasteringCode, 1);
                 AddIfExists(output, $"Layer 0 {Template.MasteringSIDField}", section.Layer0MasteringSID, 1);

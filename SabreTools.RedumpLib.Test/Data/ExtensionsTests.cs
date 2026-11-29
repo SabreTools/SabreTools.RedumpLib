@@ -50,7 +50,7 @@ namespace SabreTools.RedumpLib.Test.Data
             var si = new SubmissionInfo
             {
                 DiscIdentity = new DiscIdentitySection { Media = type },
-                DiscIdentifiers = new DiscIdentifiersSection { Layerbreak = 12345 },
+                DiscIdentifiers = new DiscIdentifiersSection { Layerbreaks = [12345] },
             };
 
             si.NormalizeDiscType();
@@ -87,7 +87,7 @@ namespace SabreTools.RedumpLib.Test.Data
             var si = new SubmissionInfo
             {
                 DiscIdentity = new DiscIdentitySection { Media = type },
-                DiscIdentifiers = new DiscIdentifiersSection { Layerbreak3 = 12345 },
+                DiscIdentifiers = new DiscIdentifiersSection { Layerbreaks = [0, 0, 12345] },
             };
 
             si.NormalizeDiscType();
@@ -108,7 +108,7 @@ namespace SabreTools.RedumpLib.Test.Data
             var si = new SubmissionInfo
             {
                 DiscIdentity = new DiscIdentitySection { Media = type },
-                DiscIdentifiers = new DiscIdentifiersSection { Layerbreak2 = 12345 },
+                DiscIdentifiers = new DiscIdentifiersSection { Layerbreaks = [0, 12345] },
             };
 
             si.NormalizeDiscType();
@@ -129,7 +129,7 @@ namespace SabreTools.RedumpLib.Test.Data
             var si = new SubmissionInfo
             {
                 DiscIdentity = new DiscIdentitySection { Media = type },
-                DiscIdentifiers = new DiscIdentifiersSection { Layerbreak = 12345 },
+                DiscIdentifiers = new DiscIdentifiersSection { Layerbreaks = [12345] },
                 DumpMetadata = new DumpMetadataSection { PICIdentifier = "BDU" },
             };
 
@@ -151,7 +151,7 @@ namespace SabreTools.RedumpLib.Test.Data
             var si = new SubmissionInfo
             {
                 DiscIdentity = new DiscIdentitySection { Media = type },
-                DiscIdentifiers = new DiscIdentifiersSection { Layerbreak = 12345 },
+                DiscIdentifiers = new DiscIdentifiersSection { Layerbreaks = [12345] },
                 DumpMetadata = new DumpMetadataSection
                 {
                     Dat = "<rom name=\"X\" size=\"50050629633\" crc=\"X\" md5=\"X\" sha1=\"X\" />",
@@ -180,7 +180,7 @@ namespace SabreTools.RedumpLib.Test.Data
                     System = PhysicalSystem.SonyPlayStation5,
                     Media = type
                 },
-                DiscIdentifiers = new DiscIdentifiersSection { Layerbreak = 12345 },
+                DiscIdentifiers = new DiscIdentifiersSection { Layerbreaks = [12345] },
             };
 
             si.NormalizeDiscType();
@@ -201,7 +201,7 @@ namespace SabreTools.RedumpLib.Test.Data
             var si = new SubmissionInfo
             {
                 DiscIdentity = new DiscIdentitySection { Media = type },
-                DiscIdentifiers = new DiscIdentifiersSection { Layerbreak = 12345 },
+                DiscIdentifiers = new DiscIdentifiersSection { Layerbreaks = [12345] },
             };
 
             si.NormalizeDiscType();
@@ -307,7 +307,7 @@ namespace SabreTools.RedumpLib.Test.Data
             var si = new SubmissionInfo
             {
                 DiscIdentity = new DiscIdentitySection { Media = type },
-                DiscIdentifiers = new DiscIdentifiersSection { Layerbreak = 12345 },
+                DiscIdentifiers = new DiscIdentifiersSection { Layerbreaks = [12345] },
             };
 
             si.NormalizeDiscType();
@@ -340,7 +340,7 @@ namespace SabreTools.RedumpLib.Test.Data
             var si = new SubmissionInfo
             {
                 DiscIdentity = new DiscIdentitySection { Media = type },
-                DiscIdentifiers = new DiscIdentifiersSection { Layerbreak = 12345 },
+                DiscIdentifiers = new DiscIdentifiersSection { Layerbreaks = [12345] },
             };
 
             si.NormalizeDiscType();

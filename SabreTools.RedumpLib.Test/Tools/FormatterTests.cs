@@ -54,9 +54,7 @@ namespace SabreTools.RedumpLib.Test.Tools
                     InternalSerial = "ISN",
                     VolumeLabel = "CDROM",
                     EDC = YesNo.Yes,
-                    Layerbreak = 0,
-                    Layerbreak2 = 1,
-                    Layerbreak3 = 2,
+                    Layerbreaks = [0, 1, 2],
                     DiscID = "Disc ID",
                     DiscKey = "Disc key",
                     UniversalHash = "SHA-1 hash",
@@ -170,9 +168,7 @@ namespace SabreTools.RedumpLib.Test.Tools
             };
             DiscIdentifiersSection discIdentifiers = new()
             {
-                Layerbreak = 1,
-                Layerbreak2 = 2,
-                Layerbreak3 = 3,
+                Layerbreaks = [1, 2, 3],
             };
             DumpMetadataSection dumpMetadata = new()
             {
@@ -238,9 +234,7 @@ namespace SabreTools.RedumpLib.Test.Tools
                 InternalSerial = "XXXXXX",
                 VolumeLabel = "XXXXXX",
                 EDC = YesNo.Yes,
-                Layerbreak = 1,
-                Layerbreak2 = 2,
-                Layerbreak3 = 3,
+                Layerbreaks = [1, 2, 3],
                 DiscID = "XXXXXX",
                 DiscKey = "XXXXXX",
                 UniversalHash = "XXXXXX",
@@ -359,7 +353,7 @@ namespace SabreTools.RedumpLib.Test.Tools
             };
             DiscIdentifiersSection discIdentifiers = new()
             {
-                Layerbreak = 1,
+                Layerbreaks = [1],
             };
             PhysicalMediaType? mediaType = PhysicalMediaType.BluRay;
 
@@ -409,8 +403,7 @@ namespace SabreTools.RedumpLib.Test.Tools
             };
             DiscIdentifiersSection discIdentifiers = new()
             {
-                Layerbreak = 1,
-                Layerbreak2 = 2,
+                Layerbreaks = [1, 2],
             };
             PhysicalMediaType? mediaType = PhysicalMediaType.BluRay;
 
@@ -460,9 +453,7 @@ namespace SabreTools.RedumpLib.Test.Tools
             };
             DiscIdentifiersSection discIdentifiers = new()
             {
-                Layerbreak = 1,
-                Layerbreak2 = 2,
-                Layerbreak3 = 3,
+                Layerbreaks = [1, 2, 3],
             };
             PhysicalMediaType? mediaType = PhysicalMediaType.BluRay;
 

@@ -38,7 +38,7 @@ namespace SabreTools.RedumpLib.Data.Sections
         [JsonConverter(typeof(YesNoConverter))]
         public YesNo? EDC { get; set; }
 
-        [JsonProperty(PropertyName = "layerbreaks", NullValueHandling = NullValueHandling.Ignore)]
+        [JsonProperty(PropertyName = "layerbreak", NullValueHandling = NullValueHandling.Ignore)]
         public long[]? Layerbreaks { get; set; }
 
         [JsonProperty(PropertyName = "disc_id", NullValueHandling = NullValueHandling.Ignore)]
@@ -52,8 +52,11 @@ namespace SabreTools.RedumpLib.Data.Sections
 
         #region Layerbreak Auto-Properties
 
+        /// <summary>
+        /// Index into <see cref="Layerbreaks"/> to access the first layerbreak
+        /// </summary>
         [JsonIgnore]
-        public long Layerbreak
+        public long Layerbreak1
         {
             get
             {
@@ -66,6 +69,9 @@ namespace SabreTools.RedumpLib.Data.Sections
             }
         }
 
+        /// <summary>
+        /// Index into <see cref="Layerbreaks"/> to access the second layerbreak
+        /// </summary>
         [JsonIgnore]
         public long Layerbreak2
         {
@@ -80,6 +86,9 @@ namespace SabreTools.RedumpLib.Data.Sections
             }
         }
 
+        /// <summary>
+        /// Index into <see cref="Layerbreaks"/> to access the third layerbreak
+        /// </summary>
         [JsonIgnore]
         public long Layerbreak3
         {
