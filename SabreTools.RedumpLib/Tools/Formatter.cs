@@ -139,12 +139,6 @@ namespace SabreTools.RedumpLib.Tools
                 // Create the string builder for output
                 var output = new StringBuilder();
 
-                // Preamble for submission
-                output.AppendLine("Users who wish to submit this information to Redump must ensure that all of the fields below are accurate for the exact media they have.");
-                output.AppendLine("Please double-check to ensure that there are no fields that need verification, such as the version or copy protection.");
-                output.AppendLine("If there are no fields in need of verification or all fields are accurate, this preamble can be removed before submission.");
-                output.AppendLine();
-
                 // Disc Identity section
                 FormatOutputData(output,
                     info.DiscIdentity,
