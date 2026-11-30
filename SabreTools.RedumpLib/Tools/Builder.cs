@@ -196,7 +196,8 @@ namespace SabreTools.RedumpLib.Tools
                 && discResponse.EditionForeign.Length > 0)
             {
                 string editionStr = string.Join(", ", Array.FindAll(discResponse.EditionForeign, ef => !string.IsNullOrEmpty(ef)));
-                info.DiscIdentifiers.ForeignEditions = $"(VERIFY THIS) {editionStr}";
+                if (editionStr.Length > 0)
+                    info.DiscIdentifiers.ForeignEditions = $"(VERIFY THIS) {editionStr}";
             }
 
             // Barcodes
