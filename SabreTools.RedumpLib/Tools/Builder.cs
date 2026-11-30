@@ -195,7 +195,7 @@ namespace SabreTools.RedumpLib.Tools
                 && discResponse.EditionForeign is not null
                 && discResponse.EditionForeign.Length > 0)
             {
-                string editionStr = string.Join(", ", discResponse.EditionForeign);
+                string editionStr = string.Join(", ", Array.FindAll(discResponse.EditionForeign, ef => !string.IsNullOrEmpty(ef)));
                 info.DiscIdentifiers.ForeignEditions = $"(VERIFY THIS) {editionStr}";
             }
 
