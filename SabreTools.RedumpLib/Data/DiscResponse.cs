@@ -54,6 +54,9 @@ namespace SabreTools.RedumpLib.Data
         [JsonProperty("edition")]
         public string[]? Edition { get; set; }
 
+        [JsonProperty("edition_foreign")]
+        public string[]? EditionForeign { get; set; }
+
         [JsonProperty("barcode")]
         public string[]? Barcode { get; set; }
 

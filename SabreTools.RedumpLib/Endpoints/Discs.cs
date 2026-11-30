@@ -106,6 +106,13 @@ namespace SabreTools.RedumpLib.Endpoints
         [JsonProperty("edition_mode")]
         public string? EditionMode { get; set; }
 
+        [JsonProperty("edition_foreign")]
+        public string? EditionForeign { get; set; }
+
+        // TODO: Limit this to a set of a values?
+        [JsonProperty("edition_foreign_mode")]
+        public string? EditionForeignMode { get; set; }
+
         [JsonProperty("barcode")]
         public string? Barcode { get; set; }
 
@@ -308,6 +315,12 @@ namespace SabreTools.RedumpLib.Endpoints
                 sb.Append($"edition={Edition}&");
             if (Edition is not null && EditionMode is not null)
                 sb.Append($"edition_mode={EditionMode}&");
+
+            // Foreign Edition
+            if (EditionForeign is not null)
+                sb.Append($"edition_foreign={EditionForeign}&");
+            if (EditionForeign is not null && EditionForeignMode is not null)
+                sb.Append($"edition_foreign_mode={EditionForeignMode}&");
 
             // Barcode
             if (Barcode is not null)

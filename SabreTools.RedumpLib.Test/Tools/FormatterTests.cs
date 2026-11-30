@@ -47,6 +47,7 @@ namespace SabreTools.RedumpLib.Test.Tools
                 {
                     DiscSerials = "Disc Serial",
                     Editions = "Rerelease",
+                    ForeignEditions = "Foreign Rerelease",
                     Barcodes = "UPC Barcode",
                     Version = "Original",
                     ErrorCount = "0",
@@ -220,13 +221,14 @@ namespace SabreTools.RedumpLib.Test.Tools
         [Fact]
         public void FormatOutputData_DiscIdentifiersSection_Formatted()
         {
-            string expected = "Disc Identifiers:\n\tDisc Serials: XXXXXX\n\tEditions: XXXXXX\n\tBarcodes: XXXXXX\n\tVersion: XXXXXX\n\tError Count: XXXXXX\n\tEXE Date: XXXXXX\n\tInternal Serial: XXXXXX\n\tVolume Label: XXXXXX\n\tEDC: Yes\n\tLayerbreak: 1\n\tLayerbreak 2: 2\n\tLayerbreak 3: 3\n\tDisc ID: XXXXXX\n\tDisc Key: XXXXXX\n\tUniversal Hash: XXXXXX\n";
+            string expected = "Disc Identifiers:\n\tDisc Serials: XXXXXX\n\tEditions: XXXXXX\n\tForeign Editions: XXXXXX\n\tBarcodes: XXXXXX\n\tVersion: XXXXXX\n\tError Count: XXXXXX\n\tEXE Date: XXXXXX\n\tInternal Serial: XXXXXX\n\tVolume Label: XXXXXX\n\tEDC: Yes\n\tLayerbreak: 1\n\tLayerbreak 2: 2\n\tLayerbreak 3: 3\n\tDisc ID: XXXXXX\n\tDisc Key: XXXXXX\n\tUniversal Hash: XXXXXX\n";
 
             var builder = new StringBuilder();
             DiscIdentifiersSection? section = new()
             {
                 DiscSerials = "XXXXXX",
                 Editions = "XXXXXX",
+                ForeignEditions = "XXXXXX",
                 Barcodes = "XXXXXX",
                 Version = "XXXXXX",
                 ErrorCount = "XXXXXX",

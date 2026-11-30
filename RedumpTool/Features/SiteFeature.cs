@@ -66,6 +66,12 @@ namespace RedumpTool.Features
         private const string _editionModeName = "edition-mode";
         internal readonly StringInput EditionModeInput = new(_editionModeName, ["--edition-mode"], "Add edition matching mode to filter [any, all]");
 
+        private const string _editionForeignName = "edition-foreign";
+        internal readonly StringInput EditionForeignInput = new(_editionForeignName, ["--edition-foreign"], "Add foreign edition to filter");
+
+        private const string _editionForeignModeName = "edition-foreign-mode";
+        internal readonly StringInput EditionForeignModeInput = new(_editionForeignModeName, ["--edition-foreign-mode"], "Add foreign edition matching mode to filter [any, all]");
+
         private const string _errorsMaxName = "errors-max";
         internal readonly Int32Input ErrorsMaxInput = new(_errorsMaxName, ["--errors-max"], "Add maximum error count to filter");
 
@@ -242,6 +248,8 @@ namespace RedumpTool.Features
             Add(EdcInput);
             Add(EditionInput);
             Add(EditionModeInput);
+            Add(EditionForeignInput);
+            Add(EditionForeignModeInput);
             Add(ErrorsMaxInput);
             Add(ErrorsMinInput);
             Add(ExeDateMaxInput);
@@ -321,6 +329,8 @@ namespace RedumpTool.Features
             YesNo? edc = EdcInput.Value?.ToYesNo();
             string? edition = EditionInput.Value;
             string? editionMode = EditionModeInput.Value;
+            string? editionForeign = EditionForeignInput.Value;
+            string? editionForeignMode = EditionForeignModeInput.Value;
             long? errorsMax = ErrorsMaxInput.Value;
             long? errorsMin = ErrorsMinInput.Value;
             string? exeDateMax = ExeDateMaxInput.Value;
@@ -427,6 +437,8 @@ namespace RedumpTool.Features
                     edc,
                     edition,
                     editionMode,
+                    editionForeign,
+                    editionForeignMode,
                     errorsMax,
                     errorsMin,
                     exeDateMax,
@@ -490,6 +502,8 @@ namespace RedumpTool.Features
                     edc,
                     edition,
                     editionMode,
+                    editionForeign,
+                    editionForeignMode,
                     errorsMax,
                     errorsMin,
                     exeDateMax,

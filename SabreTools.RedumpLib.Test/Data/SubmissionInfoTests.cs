@@ -51,6 +51,7 @@ namespace SabreTools.RedumpLib.Test.Data
                 {
                     DiscSerials = "Disc Serial",
                     Editions = "Rerelease",
+                    ForeignEditions = "Foreign Rerelease",
                     Barcodes = "UPC Barcode",
                     Version = "Original",
                     ErrorCount = "0",

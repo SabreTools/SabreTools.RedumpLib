@@ -2514,7 +2514,9 @@ namespace SabreTools.RedumpLib.Test.Data
             SiteCode.DiscHologramID,
             SiteCode.DiscID,
             SiteCode.DNASDiscID,
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.EditionNonLatin,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.Filename,
             SiteCode.Genre,
             SiteCode.HighSierraVolumeDescriptor,

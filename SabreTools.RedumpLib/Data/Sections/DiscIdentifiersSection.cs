@@ -15,6 +15,9 @@ namespace SabreTools.RedumpLib.Data.Sections
         [JsonProperty(PropertyName = "edition", NullValueHandling = NullValueHandling.Ignore)]
         public string? Editions { get; set; }
 
+        [JsonProperty(PropertyName = "edition_foreign", NullValueHandling = NullValueHandling.Ignore)]
+        public string? ForeignEditions { get; set; }
+
         [JsonProperty(PropertyName = "barcode", NullValueHandling = NullValueHandling.Ignore)]
         public string? Barcodes { get; set; }
 
@@ -111,6 +114,7 @@ namespace SabreTools.RedumpLib.Data.Sections
             {
                 DiscSerials = this.DiscSerials,
                 Editions = this.Editions,
+                ForeignEditions = this.ForeignEditions,
                 Barcodes = this.Barcodes,
                 Version = this.Version,
                 ErrorCount = this.ErrorCount,

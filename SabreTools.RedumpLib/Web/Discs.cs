@@ -30,6 +30,8 @@ namespace SabreTools.RedumpLib.Web
         /// <param name="edc">Add EDC status to filter, null to omit</param>
         /// <param name="edition">Add edition to filter, null to omit</param>
         /// <param name="editionMode">Set edition handling, null to omit</param>
+        /// <param name="editionForeign">Add foreign edition to filter, null to omit</param>
+        /// <param name="editionForeignMode">Set foreign edition handling, null to omit</param>
         /// <param name="errorsMax">Add maximum error count to filter, null to omit</param>
         /// <param name="errorsMin">Add minimum error count to filter, null to omit</param>
         /// <param name="exeDateMax">Add maximum EXE date to filter, null to omit</param>
@@ -94,6 +96,8 @@ namespace SabreTools.RedumpLib.Web
             YesNo? edc = null,
             string? edition = null,
             string? editionMode = null,
+            string? editionForeign = null,
+            string? editionForeignMode = null,
             long? errorsMax = null,
             long? errorsMin = null,
             string? exeDateMax = null,
@@ -180,6 +184,8 @@ namespace SabreTools.RedumpLib.Web
                     PvdDateMax = pvdDateMax,
                     Edition = edition,
                     EditionMode = editionMode,
+                    EditionForeign = editionForeign,
+                    EditionForeignMode = editionForeignMode,
                     Barcode = barcode,
                     BarcodeMode = barcodeMode,
                     UniversalHash = universalHash,
@@ -305,6 +311,8 @@ namespace SabreTools.RedumpLib.Web
         /// <param name="edc">Add EDC status to filter, null to omit</param>
         /// <param name="edition">Add edition to filter, null to omit</param>
         /// <param name="editionMode">Set edition handling, null to omit</param>
+        /// <param name="editionForeign">Add foreign edition to filter, null to omit</param>
+        /// <param name="editionForeignMode">Set foreign edition handling, null to omit</param>
         /// <param name="errorsMax">Add maximum error count to filter, null to omit</param>
         /// <param name="errorsMin">Add minimum error count to filter, null to omit</param>
         /// <param name="exeDateMax">Add maximum EXE date to filter, null to omit</param>
@@ -367,6 +375,8 @@ namespace SabreTools.RedumpLib.Web
             YesNo? edc = null,
             string? edition = null,
             string? editionMode = null,
+            string? editionForeign = null,
+            string? editionForeignMode = null,
             long? errorsMax = null,
             long? errorsMin = null,
             string? exeDateMax = null,
@@ -452,6 +462,8 @@ namespace SabreTools.RedumpLib.Web
                     PvdDateMax = pvdDateMax,
                     Edition = edition,
                     EditionMode = editionMode,
+                    EditionForeign = editionForeign,
+                    EditionForeignMode = editionForeignMode,
                     Barcode = barcode,
                     BarcodeMode = barcodeMode,
                     UniversalHash = universalHash,

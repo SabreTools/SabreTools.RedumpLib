@@ -129,6 +129,7 @@ namespace SabreTools.RedumpLib.Data
             code: "[T:DNAS]",
             isCommentCode: true);
 
+        [Obsolete("Use DiscIdentifiersSection.ForeignEditions instead")]
         public static readonly SiteCode EditionNonLatin = new("<b>Edition (non-Latin)</b>:",
             isCommentCode: true);
 
@@ -380,7 +381,9 @@ namespace SabreTools.RedumpLib.Data
             DisneyInteractiveID,
             DNASDiscID,
 
+#pragma warning disable CS0618 // Type or member is obsolete
             EditionNonLatin,
+#pragma warning restore CS0618 // Type or member is obsolete
             EidosID,
             ElectronicArtsID,
             Extras,

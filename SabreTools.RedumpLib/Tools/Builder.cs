@@ -189,6 +189,16 @@ namespace SabreTools.RedumpLib.Tools
                 info.DiscIdentifiers.Editions = $"(VERIFY THIS) {editionStr}";
             }
 
+            // Foreign Editions
+            if (includeAllData
+                && string.IsNullOrEmpty(info.DiscIdentifiers.ForeignEditions)
+                && discResponse.EditionForeign is not null
+                && discResponse.EditionForeign.Length > 0)
+            {
+                string editionStr = string.Join(", ", discResponse.EditionForeign);
+                info.DiscIdentifiers.ForeignEditions = $"(VERIFY THIS) {editionStr}";
+            }
+
             // Barcodes
             if (includeAllData
                 && string.IsNullOrEmpty(info.DiscIdentifiers.Barcodes)
@@ -577,6 +587,7 @@ namespace SabreTools.RedumpLib.Tools
 
             if (!string.IsNullOrEmpty(seed.DiscIdentifiers.DiscSerials)) info.DiscIdentifiers.DiscSerials = seed.DiscIdentifiers.DiscSerials;
             if (!string.IsNullOrEmpty(seed.DiscIdentifiers.Editions)) info.DiscIdentifiers.Editions = seed.DiscIdentifiers.Editions;
+            if (!string.IsNullOrEmpty(seed.DiscIdentifiers.ForeignEditions)) info.DiscIdentifiers.ForeignEditions = seed.DiscIdentifiers.ForeignEditions;
             if (!string.IsNullOrEmpty(seed.DiscIdentifiers.Barcodes)) info.DiscIdentifiers.Barcodes = seed.DiscIdentifiers.Barcodes;
             if (!string.IsNullOrEmpty(seed.DiscIdentifiers.Version)) info.DiscIdentifiers.Version = seed.DiscIdentifiers.Version;
             if (!string.IsNullOrEmpty(seed.DiscIdentifiers.DiscID)) info.DiscIdentifiers.DiscID = seed.DiscIdentifiers.DiscID;

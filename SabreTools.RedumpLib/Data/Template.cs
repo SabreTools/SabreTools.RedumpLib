@@ -38,6 +38,7 @@
 
         public const string DiscSerialsField = "Disc Serials";
         public const string EditionsField = "Editions";
+        public const string ForeignEditionsField = "Foreign Editions";
         public const string BarcodesField = "Barcodes";
         public const string VersionField = "Version";
         public const string ErrorCountField = "Error Count";

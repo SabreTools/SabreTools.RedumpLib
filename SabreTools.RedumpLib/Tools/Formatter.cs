@@ -17,7 +17,9 @@ namespace SabreTools.RedumpLib.Tools
             // Identifying Info
             SiteCode.AlternativeTitle,
             SiteCode.AlternativeForeignTitle,
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.EditionNonLatin,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.InternalName,
             SiteCode.HighSierraVolumeDescriptor,
             SiteCode.Multisession,
@@ -293,6 +295,7 @@ namespace SabreTools.RedumpLib.Tools
 
             AddIfExists(output, Template.DiscSerialsField, section.DiscSerials, 1);
             AddIfExists(output, Template.EditionsField, section.Editions, 1);
+            AddIfExists(output, Template.ForeignEditionsField, section.ForeignEditions, 1);
             AddIfExists(output, Template.BarcodesField, section.Barcodes, 1);
             AddIfExists(output, Template.VersionField, section.Version, 1);
             AddIfExists(output, Template.ErrorCountField, section.ErrorCount, 1);
