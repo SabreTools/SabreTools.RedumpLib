@@ -2509,7 +2509,9 @@ namespace SabreTools.RedumpLib.Test.Data
             SiteCode.AlternativeTitle,
             SiteCode.AlternativeForeignTitle,
             SiteCode.BBFCRegistrationNumber,
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.CompatibleOS,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.CoverID,
             SiteCode.DiscHologramID,
             SiteCode.DiscID,

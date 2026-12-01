@@ -44,7 +44,9 @@ namespace SabreTools.RedumpLib.Tools
             SiteCode.PEGIID,
             SiteCode.VETSFBID,
 
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.CompatibleOS,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.AdditionalBCAData,
 
             // Legacy Codes

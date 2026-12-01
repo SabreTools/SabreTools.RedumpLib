@@ -107,6 +107,7 @@ namespace SabreTools.RedumpLib.Data
         public static readonly SiteCode CDProjektID = new("<b>CD Projekt ID</b>:",
             isCommentCode: true);
 
+        [Obsolete("This has been removed")]
         public static readonly SiteCode CompatibleOS = new("<b>Compatible OS</b>:",
             isCommentCode: true);
 
@@ -372,7 +373,9 @@ namespace SabreTools.RedumpLib.Data
             BethesdaID,
 
             CDProjektID,
+#pragma warning disable CS0618 // Type or member is obsolete
             CompatibleOS,
+#pragma warning restore CS0618 // Type or member is obsolete
             CoverID,
 
             DiceMultimedia,
