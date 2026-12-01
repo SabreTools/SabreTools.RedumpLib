@@ -157,6 +157,7 @@ namespace SabreTools.RedumpLib.Data
             code: "[T:FIID]",
             isCommentCode: true);
 
+        [Obsolete("Use SiteCode.Videos instead")]
         public static readonly SiteCode GameFootage = new("<b>Game Footage</b>:",
             code: "[T:GF]",
             isContentCode: true,
@@ -395,7 +396,9 @@ namespace SabreTools.RedumpLib.Data
             FocusMultimedia,
             FoxInteractiveID,
 
+#pragma warning disable CS0618 // Type or member is obsolete
             GameFootage,
+#pragma warning restore CS0618 // Type or member is obsolete
             Games,
             Genre,
             GSPSoftware,

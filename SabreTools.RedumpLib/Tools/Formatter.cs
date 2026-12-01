@@ -115,7 +115,9 @@ namespace SabreTools.RedumpLib.Tools
             SiteCode.TechDemos,
 
             // Video
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.GameFootage,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.Videos,
 
             // Miscellaneous

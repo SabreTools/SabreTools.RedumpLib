@@ -2583,7 +2583,9 @@ namespace SabreTools.RedumpLib.Test.Data
         [
             SiteCode.Applications,
             SiteCode.Extras,
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.GameFootage,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.Games,
             SiteCode.NetYarozeGames,
             SiteCode.Patches,
@@ -2605,7 +2607,9 @@ namespace SabreTools.RedumpLib.Test.Data
             SiteCode.Extras,
             SiteCode.Filename,
             SiteCode.Games,
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.GameFootage,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.HighSierraVolumeDescriptor,
             SiteCode.Multisession,
             SiteCode.NetYarozeGames,
