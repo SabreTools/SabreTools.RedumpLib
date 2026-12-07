@@ -1,41 +1,44 @@
 using System;
 using System.Text;
-using Newtonsoft.Json;
+#if NET20 || NET35 || NET40 || NET452
+using JsonPropertyNameAttribute = Newtonsoft.Json.JsonPropertyAttribute;
+#else
+using System.Text.Json.Serialization;
+#endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Endpoints
 {
-    [JsonObject("queue")]
     public class Queue
     {
-        [JsonProperty("id")]
+        [JsonPropertyName("id")]
         public int? Id { get; set; }
 
-        [JsonProperty("status")]
+        [JsonPropertyName("status")]
         public DumpStatus? Status { get; set; }
 
-        [JsonProperty("sub_type")]
+        [JsonPropertyName("sub_type")]
         public SubmissionType? SubType { get; set; }
 
-        [JsonProperty("system")]
+        [JsonPropertyName("system")]
         public PhysicalSystem? System { get; set; }
 
-        [JsonProperty("submitter")]
+        [JsonPropertyName("submitter")]
         public string? Submitter { get; set; }
 
-        [JsonProperty("disc_id")]
+        [JsonPropertyName("disc_id")]
         public long? DiscId { get; set; }
 
-        [JsonProperty("sort")]
+        [JsonPropertyName("sort")]
         public SortCategory? Sort { get; set; }
 
-        [JsonProperty("order")]
+        [JsonPropertyName("order")]
         public SortDirection? Order { get; set; }
 
-        [JsonProperty("page")]
+        [JsonPropertyName("page")]
         public long? Page { get; set; }
 
-        [JsonProperty("is_disc_history")]
+        [JsonPropertyName("is_disc_history")]
         public bool? IsDiscHistory { get; set; }
 
         /// <summary>

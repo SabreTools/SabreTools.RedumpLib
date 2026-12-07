@@ -1,6 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+#if NET20 || NET35 || NET40 || NET452
 using Newtonsoft.Json;
+#else
+using System.Text.Json.Serialization;
+#endif
 using SabreTools.RedumpLib.Data.Sections;
 
 namespace SabreTools.RedumpLib.Data
@@ -16,7 +20,11 @@ namespace SabreTools.RedumpLib.Data
         /// Version of the current schema
         /// </summary>
         /// <remarks>Versions 4 and above are wholly incompatible with versions 1-3</remarks>
+#if NET20 || NET35 || NET40 || NET452
         [JsonProperty(PropertyName = "schema_version", DefaultValueHandling = DefaultValueHandling.Ignore)]
+#else
+        [JsonPropertyName("schema_version"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+#endif
         public int SchemaVersion { get; set; } = 4;
 
         #endregion
@@ -64,37 +72,61 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Disc identity section
         /// </summary>
+#if NET20 || NET35 || NET40 || NET452
         [JsonProperty(PropertyName = "disc_identity", DefaultValueHandling = DefaultValueHandling.Ignore)]
+#else
+        [JsonPropertyName("disc_identity"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+#endif
         public DiscIdentitySection DiscIdentity { get; set; } = new DiscIdentitySection();
 
         /// <summary>
         /// Regions and languages section
         /// </summary>
+#if NET20 || NET35 || NET40 || NET452
         [JsonProperty(PropertyName = "regions_and_languages", DefaultValueHandling = DefaultValueHandling.Ignore)]
+#else
+        [JsonPropertyName("regions_and_languages"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+#endif
         public RegionsAndLanguagesSection RegionsAndLanguages { get; set; } = new RegionsAndLanguagesSection();
 
         /// <summary>
         /// Disc identifiers section
         /// </summary>
+#if NET20 || NET35 || NET40 || NET452
         [JsonProperty(PropertyName = "disc_identifiers", DefaultValueHandling = DefaultValueHandling.Ignore)]
+#else
+        [JsonPropertyName("disc_identifiers"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+#endif
         public DiscIdentifiersSection DiscIdentifiers { get; set; } = new DiscIdentifiersSection();
 
         /// <summary>
         /// Ring codes section
         /// </summary>
+#if NET20 || NET35 || NET40 || NET452
         [JsonProperty(PropertyName = "ring_codes", DefaultValueHandling = DefaultValueHandling.Ignore)]
+#else
+        [JsonPropertyName("ring_codes"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+#endif
         public RingCodesSection RingCodes { get; set; } = new RingCodesSection();
 
         /// <summary>
         /// Dump metadata section
         /// </summary>
+#if NET20 || NET35 || NET40 || NET452
         [JsonProperty(PropertyName = "dump_metadata", DefaultValueHandling = DefaultValueHandling.Ignore)]
+#else
+        [JsonPropertyName("dump_metadata"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+#endif
         public DumpMetadataSection DumpMetadata { get; set; } = new DumpMetadataSection();
 
         /// <summary>
         /// Dump metadata section
         /// </summary>
+#if NET20 || NET35 || NET40 || NET452
         [JsonProperty(PropertyName = "submission_controls", DefaultValueHandling = DefaultValueHandling.Ignore)]
+#else
+        [JsonPropertyName("submission_controls"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+#endif
         public SubmissionControlsSection SubmissionControls { get; set; } = new SubmissionControlsSection();
 
         #endregion
@@ -104,7 +136,11 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Dumping info section for moderation
         /// </summary>
+#if NET20 || NET35 || NET40 || NET452
         [JsonProperty(PropertyName = "dumping_info", DefaultValueHandling = DefaultValueHandling.Ignore)]
+#else
+        [JsonPropertyName("dumping_info"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+#endif
         public DumpingInfoSection DumpingInfo { get; set; } = new DumpingInfoSection();
 
         #endregion

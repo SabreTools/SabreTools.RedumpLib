@@ -1,17 +1,20 @@
 using System;
-using Newtonsoft.Json;
+#if NET20 || NET35 || NET40 || NET452
+using JsonPropertyNameAttribute = Newtonsoft.Json.JsonPropertyAttribute;
+#else
+using System.Text.Json.Serialization;
+#endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Endpoints
 {
     /// TODO: Handle submit path?
-    [JsonObject("disc")]
     public class Disc
     {
-        [JsonProperty("id")]
+        [JsonPropertyName("id")]
         public int Id { get; set; }
 
-        [JsonProperty("subpath")]
+        [JsonPropertyName("subpath")]
         public DiscSubpath? Subpath { get; set; }
 
         /// <summary>

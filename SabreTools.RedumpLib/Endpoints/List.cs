@@ -1,20 +1,23 @@
 using System;
-using Newtonsoft.Json;
+#if NET20 || NET35 || NET40 || NET452
+using JsonPropertyNameAttribute = Newtonsoft.Json.JsonPropertyAttribute;
+#else
+using System.Text.Json.Serialization;
+#endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Endpoints
 {
     // TODO: Implement download and client extensions for these paths
-    [JsonObject("list")]
     public class List
     {
-        [JsonProperty("subpath")]
+        [JsonPropertyName("subpath")]
         public ListSubpath? Subpath { get; set; }
 
-        [JsonProperty("username")]
+        [JsonPropertyName("username")]
         public string Username { get; set; } = string.Empty;
 
-        [JsonProperty("syscode")]
+        [JsonPropertyName("syscode")]
         public PhysicalSystem? System { get; set; }
 
         /// <summary>

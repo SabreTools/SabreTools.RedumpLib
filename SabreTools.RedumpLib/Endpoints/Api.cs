@@ -1,25 +1,28 @@
 using System;
-using Newtonsoft.Json;
+#if NET20 || NET35 || NET40 || NET452
+using JsonPropertyNameAttribute = Newtonsoft.Json.JsonPropertyAttribute;
+#else
+using System.Text.Json.Serialization;
+#endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Endpoints
 {
-    [JsonObject("api")]
     public class Api
     {
-        [JsonProperty("subpath")]
+        [JsonPropertyName("subpath")]
         public ApiSubpath? Subpath { get; set; }
 
-        [JsonProperty("id")]
+        [JsonPropertyName("id")]
         public int Id { get; set; }
 
-        [JsonProperty("crc32")]
+        [JsonPropertyName("crc32")]
         public string? Crc32 { get; set; }
 
-        [JsonProperty("md5")]
+        [JsonPropertyName("md5")]
         public string? Md5 { get; set; }
 
-        [JsonProperty("sha1")]
+        [JsonPropertyName("sha1")]
         public string? Sha1 { get; set; }
 
         /// <summary>

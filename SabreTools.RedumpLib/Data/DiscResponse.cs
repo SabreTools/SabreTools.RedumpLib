@@ -1,4 +1,8 @@
-using Newtonsoft.Json;
+#if NET20 || NET35 || NET40 || NET452
+using JsonPropertyNameAttribute = Newtonsoft.Json.JsonPropertyAttribute;
+#else
+using System.Text.Json.Serialization;
+#endif
 
 namespace SabreTools.RedumpLib.Data
 {
@@ -9,126 +13,126 @@ namespace SabreTools.RedumpLib.Data
     /// TODO: Verify the actual types of all of these properties
     public class DiscResponse
     {
-        [JsonProperty("id")]
+        [JsonPropertyName("id")]
         public int Id { get; set; }
 
-        [JsonProperty("system")]
+        [JsonPropertyName("system")]
         public string? System { get; set; }
 
-        [JsonProperty("media_type")]
+        [JsonPropertyName("media_type")]
         public string? MediaType { get; set; }
 
-        [JsonProperty("category")]
+        [JsonPropertyName("category")]
         public string? Category { get; set; }
 
-        [JsonProperty("tags")]
+        [JsonPropertyName("tags")]
         public string[]? Tags { get; set; }
 
-        [JsonProperty("status")]
+        [JsonPropertyName("status")]
         public string? Status { get; set; }
 
-        [JsonProperty("title")]
+        [JsonPropertyName("title")]
         public string? Title { get; set; }
 
-        [JsonProperty("title_foreign")]
+        [JsonPropertyName("title_foreign")]
         public string? TitleForeign { get; set; }
 
-        [JsonProperty("disc_title")]
+        [JsonPropertyName("disc_title")]
         public string? DiscTitle { get; set; }
 
-        [JsonProperty("disc_title_foreign")]
+        [JsonPropertyName("disc_title_foreign")]
         public string? DiscTitleForeign { get; set; }
 
-        [JsonProperty("disc_number")]
+        [JsonPropertyName("disc_number")]
         public string? DiscNumber { get; set; }
 
-        [JsonProperty("filename_suffix")]
+        [JsonPropertyName("filename_suffix")]
         public string? FilenameSuffix { get; set; }
 
-        [JsonProperty("serial")]
+        [JsonPropertyName("serial")]
         public string[]? Serial { get; set; }
 
-        [JsonProperty("version")]
+        [JsonPropertyName("version")]
         public string? Version { get; set; }
 
-        [JsonProperty("edition")]
+        [JsonPropertyName("edition")]
         public string[]? Edition { get; set; }
 
-        [JsonProperty("edition_foreign")]
+        [JsonPropertyName("edition_foreign")]
         public string[]? EditionForeign { get; set; }
 
-        [JsonProperty("barcode")]
+        [JsonPropertyName("barcode")]
         public string[]? Barcode { get; set; }
 
-        [JsonProperty("exe_date")]
+        [JsonPropertyName("exe_date")]
         public string? ExeDate { get; set; }
 
-        [JsonProperty("internal_serial")]
+        [JsonPropertyName("internal_serial")]
         public string? InternalSerial { get; set; }
 
-        [JsonProperty("volume_label")]
+        [JsonPropertyName("volume_label")]
         public string? VolumeLabel { get; set; }
 
-        [JsonProperty("error_count")]
+        [JsonPropertyName("error_count")]
         public int? ErrorCount { get; set; }
 
-        [JsonProperty("edc")]
+        [JsonPropertyName("edc")]
         public bool? Edc { get; set; }
 
-        [JsonProperty("layerbreaks")]
+        [JsonPropertyName("layerbreaks")]
         public int[]? Layerbreaks { get; set; }
 
-        [JsonProperty("protection")]
+        [JsonPropertyName("protection")]
         public string? Protection { get; set; }
 
-        [JsonProperty("comments")]
+        [JsonPropertyName("comments")]
         public string? Comments { get; set; }
 
-        [JsonProperty("contents")]
+        [JsonPropertyName("contents")]
         public string? Contents { get; set; }
 
-        [JsonProperty("regions")]
+        [JsonPropertyName("regions")]
         public string[]? Regions { get; set; }
 
-        [JsonProperty("languages")]
+        [JsonPropertyName("languages")]
         public string[]? Languages { get; set; }
 
-        [JsonProperty("added_at")]
+        [JsonPropertyName("added_at")]
         public string? AddedAt { get; set; }
 
-        [JsonProperty("modified_at")]
+        [JsonPropertyName("modified_at")]
         public string? ModifiedAt { get; set; }
 
-        [JsonProperty("files")]
+        [JsonPropertyName("files")]
         public DiscResponseFile[]? Files { get; set; }
 
-        [JsonProperty("extras")]
+        [JsonPropertyName("extras")]
         public DiscResponseExtra[]? Extras { get; set; }
 
         // TODO: Try to map or define the structure based on https://github.com/superg/vgindex/blob/main/src/routes/disc_view.rs
-        [JsonProperty("ring_codes")]
+        [JsonPropertyName("ring_codes")]
         public object? RingCodes { get; set; }
 
         /// <remarks>Each range is returned as [start, end]</remarks>
-        [JsonProperty("sector_ranges")]
+        [JsonPropertyName("sector_ranges")]
         public int[][]? SectorRanges { get; set; }
 
-        [JsonProperty("cue")]
+        [JsonPropertyName("cue")]
         public string? Cue { get; set; }
 
-        [JsonProperty("universal_hash")]
+        [JsonPropertyName("universal_hash")]
         public string? UniversalHash { get; set; }
 
-        [JsonProperty("pvd")]
+        [JsonPropertyName("pvd")]
         public string? Pvd { get; set; }
 
-        [JsonProperty("pic")]
+        [JsonPropertyName("pic")]
         public string? Pic { get; set; }
 
-        [JsonProperty("header")]
+        [JsonPropertyName("header")]
         public string? Header { get; set; }
 
-        [JsonProperty("bca_mastering")]
+        [JsonPropertyName("bca_mastering")]
         public string[]? BcaMastering { get; set; }
     }
 
@@ -138,19 +142,19 @@ namespace SabreTools.RedumpLib.Data
     public class DiscResponseFile
     {
         // `null` indicates the cuesheet
-        [JsonProperty("track_number")]
+        [JsonPropertyName("track_number")]
         public string? TrackNumber { get; set; }
 
-        [JsonProperty("size")]
+        [JsonPropertyName("size")]
         public long Size { get; set; }
 
-        [JsonProperty("crc32")]
+        [JsonPropertyName("crc32")]
         public string? Crc32 { get; set; }
 
-        [JsonProperty("md5")]
+        [JsonPropertyName("md5")]
         public string? Md5 { get; set; }
 
-        [JsonProperty("sha1")]
+        [JsonPropertyName("sha1")]
         public string? Sha1 { get; set; }
     }
 
@@ -159,19 +163,19 @@ namespace SabreTools.RedumpLib.Data
     /// </summary>
     public class DiscResponseExtra
     {
-        [JsonProperty("type")]
+        [JsonPropertyName("type")]
         public string? Type { get; set; }
 
-        [JsonProperty("size")]
+        [JsonPropertyName("size")]
         public long? Size { get; set; }
 
-        [JsonProperty("crc32")]
+        [JsonPropertyName("crc32")]
         public string? Crc32 { get; set; }
 
-        [JsonProperty("md5")]
+        [JsonPropertyName("md5")]
         public string? Md5 { get; set; }
 
-        [JsonProperty("sha1")]
+        [JsonPropertyName("sha1")]
         public string? Sha1 { get; set; }
     }
 }

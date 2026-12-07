@@ -1,9 +1,7 @@
 using System;
-using Newtonsoft.Json;
 
 namespace SabreTools.RedumpLib.Endpoints
 {
-    [JsonObject("about")]
     public class About
     {
         /// <summary>

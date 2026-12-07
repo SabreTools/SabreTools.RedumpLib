@@ -1,207 +1,210 @@
 using System;
 using System.Text;
-using Newtonsoft.Json;
+#if NET20 || NET35 || NET40 || NET452
+using JsonPropertyNameAttribute = Newtonsoft.Json.JsonPropertyAttribute;
+#else
+using System.Text.Json.Serialization;
+#endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Endpoints
 {
-    [JsonObject("discs")]
     public class Discs
     {
-        [JsonProperty("system")]
+        [JsonPropertyName("system")]
         public PhysicalSystem? System { get; set; }
 
-        [JsonProperty("region")]
+        [JsonPropertyName("region")]
         public RegionCode? Region { get; set; }
 
-        [JsonProperty("language")]
+        [JsonPropertyName("language")]
         public LanguageCode? Language { get; set; }
 
-        [JsonProperty("media")]
+        [JsonPropertyName("media")]
         public MediaType? Media { get; set; }
 
-        [JsonProperty("category")]
+        [JsonPropertyName("category")]
         public DiscCategory? Category { get; set; }
 
-        [JsonProperty("tags")]
+        [JsonPropertyName("tags")]
         public DiscTag[]? Tags { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("tag_mode")]
+        [JsonPropertyName("tag_mode")]
         public string? TagMode { get; set; }
 
-        [JsonProperty("not_tags")]
+        [JsonPropertyName("not_tags")]
         public DiscTag[]? NotTags { get; set; }
 
-        [JsonProperty("status")]
+        [JsonPropertyName("status")]
         public DumpStatus? Status { get; set; }
 
-        [JsonProperty("letter")]
+        [JsonPropertyName("letter")]
         public char? Letter { get; set; }
 
-        [JsonProperty("dumper")]
+        [JsonPropertyName("dumper")]
         public string? Dumper { get; set; }
 
-        [JsonProperty("title")]
+        [JsonPropertyName("title")]
         public string? Title { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("title_mode")]
+        [JsonPropertyName("title_mode")]
         public string? TitleMode { get; set; }
 
-        [JsonProperty("title_foreign")]
+        [JsonPropertyName("title_foreign")]
         public string? TitleForeign { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("title_foreign_mode")]
+        [JsonPropertyName("title_foreign_mode")]
         public string? TitleForeignMode { get; set; }
 
-        [JsonProperty("disc_number")]
+        [JsonPropertyName("disc_number")]
         public string? DiscNumber { get; set; }
 
-        [JsonProperty("disc_title")]
+        [JsonPropertyName("disc_title")]
         public string? DiscTitle { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("disc_title_mode")]
+        [JsonPropertyName("disc_title_mode")]
         public string? DiscTitleMode { get; set; }
 
-        [JsonProperty("disc_title_foreign")]
+        [JsonPropertyName("disc_title_foreign")]
         public string? DiscTitleForeign { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("disc_title_foreign_mode")]
+        [JsonPropertyName("disc_title_foreign_mode")]
         public string? DiscTitleForeignMode { get; set; }
 
-        [JsonProperty("serial")]
+        [JsonPropertyName("serial")]
         public string? Serial { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("serial_mode")]
+        [JsonPropertyName("serial_mode")]
         public string? SerialMode { get; set; }
 
-        [JsonProperty("filename_suffix")]
+        [JsonPropertyName("filename_suffix")]
         public string? FilenameSuffix { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("filename_suffix_mode")]
+        [JsonPropertyName("filename_suffix_mode")]
         public string? FilenameSuffixMode { get; set; }
 
-        [JsonProperty("exe_date_min")]
+        [JsonPropertyName("exe_date_min")]
         public string? ExeDateMin { get; set; }
 
-        [JsonProperty("exe_date_max")]
+        [JsonPropertyName("exe_date_max")]
         public string? ExeDateMax { get; set; }
 
-        [JsonProperty("pvd_date_min")]
+        [JsonPropertyName("pvd_date_min")]
         public string? PvdDateMin { get; set; }
 
-        [JsonProperty("pvd_date_max")]
+        [JsonPropertyName("pvd_date_max")]
         public string? PvdDateMax { get; set; }
 
-        [JsonProperty("edition")]
+        [JsonPropertyName("edition")]
         public string? Edition { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("edition_mode")]
+        [JsonPropertyName("edition_mode")]
         public string? EditionMode { get; set; }
 
-        [JsonProperty("edition_foreign")]
+        [JsonPropertyName("edition_foreign")]
         public string? EditionForeign { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("edition_foreign_mode")]
+        [JsonPropertyName("edition_foreign_mode")]
         public string? EditionForeignMode { get; set; }
 
-        [JsonProperty("barcode")]
+        [JsonPropertyName("barcode")]
         public string? Barcode { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("barcode_mode")]
+        [JsonPropertyName("barcode_mode")]
         public string? BarcodeMode { get; set; }
 
-        [JsonProperty("universal_hash")]
+        [JsonPropertyName("universal_hash")]
         public string? UniversalHash { get; set; }
 
-        [JsonProperty("tracks_min")]
+        [JsonPropertyName("tracks_min")]
         public long? TracksMin { get; set; }
 
-        [JsonProperty("tracks_max")]
+        [JsonPropertyName("tracks_max")]
         public long? TracksMax { get; set; }
 
-        [JsonProperty("errors_min")]
+        [JsonPropertyName("errors_min")]
         public long? ErrorsMin { get; set; }
 
-        [JsonProperty("errors_max")]
+        [JsonPropertyName("errors_max")]
         public long? ErrorsMax { get; set; }
 
-        [JsonProperty("edc")]
+        [JsonPropertyName("edc")]
         public YesNo? Edc { get; set; }
 
-        [JsonProperty("protection")]
+        [JsonPropertyName("protection")]
         public string? Protection { get; set; }
 
-        [JsonProperty("comments")]
+        [JsonPropertyName("comments")]
         public string? Comments { get; set; }
 
-        [JsonProperty("contents")]
+        [JsonPropertyName("contents")]
         public string? Contents { get; set; }
 
-        [JsonProperty("mastering_code")]
+        [JsonPropertyName("mastering_code")]
         public string? MasteringCode { get; set; }
 
-        [JsonProperty("mastering_sid")]
+        [JsonPropertyName("mastering_sid")]
         public string? MasteringSid { get; set; }
 
-        [JsonProperty("toolstamp")]
+        [JsonPropertyName("toolstamp")]
         public string? Toolstamp { get; set; }
 
-        [JsonProperty("mould_sid")]
+        [JsonPropertyName("mould_sid")]
         public string? MouldSid { get; set; }
 
-        [JsonProperty("additional_mould")]
+        [JsonPropertyName("additional_mould")]
         public string? AdditionalMould { get; set; }
 
-        [JsonProperty("offset_min")]
+        [JsonPropertyName("offset_min")]
         public long? OffsetMin { get; set; }
 
-        [JsonProperty("offset_max")]
+        [JsonPropertyName("offset_max")]
         public long? OffsetMax { get; set; }
 
-        [JsonProperty("volume_label")]
+        [JsonPropertyName("volume_label")]
         public string? VolumeLabel { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("volume_label_mode")]
+        [JsonPropertyName("volume_label_mode")]
         public string? VolumeLabelMode { get; set; }
 
-        [JsonProperty("internal_serial")]
+        [JsonPropertyName("internal_serial")]
         public string? InternalSerial { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("internal_serial_mode")]
+        [JsonPropertyName("internal_serial_mode")]
         public string? InternalSerialMode { get; set; }
 
-        [JsonProperty("version")]
+        [JsonPropertyName("version")]
         public string? Version { get; set; }
 
         // TODO: Limit this to a set of a values?
-        [JsonProperty("version_mode")]
+        [JsonPropertyName("version_mode")]
         public string? VersionMode { get; set; }
 
-        [JsonProperty("q")]
+        [JsonPropertyName("q")]
         public string? Query { get; set; }
 
-        [JsonProperty("sort")]
+        [JsonPropertyName("sort")]
         public SortCategory? Sort { get; set; }
 
-        [JsonProperty("order")]
+        [JsonPropertyName("order")]
         public SortDirection? Order { get; set; }
 
-        [JsonProperty("page")]
+        [JsonPropertyName("page")]
         public long? Page { get; set; }
 
-        [JsonProperty("advanced")]
+        [JsonPropertyName("advanced")]
         public bool? Advanced { get; set; }
 
         /// <summary>

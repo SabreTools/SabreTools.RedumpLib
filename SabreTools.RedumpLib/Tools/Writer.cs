@@ -2,7 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+#if NET20 || NET35 || NET40 || NET452
 using Newtonsoft.Json;
+#else
+using System.Text.Json;
+#endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Tools
@@ -72,9 +76,13 @@ namespace SabreTools.RedumpLib.Tools
                 using var fs = File.Create(path);
 
                 // Create the JSON serializer
+#if NET20 || NET35 || NET40 || NET452
                 var serializer = new JsonSerializer { Formatting = Formatting.Indented };
                 using var sw = new StreamWriter(fs, Encoding.UTF8);
                 serializer.Serialize(sw, infoClone);
+#else
+                JsonSerializer.Serialize(fs, infoClone);
+#endif
             }
             catch
             {

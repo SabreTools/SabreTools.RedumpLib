@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
+using System.Text.Json;
 using SabreTools.RedumpLib.Data;
 using SabreTools.RedumpLib.Data.Sections;
 using Xunit;
@@ -13,7 +13,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public void DefaultSerializationTest()
         {
             var submissionInfo = new SubmissionInfo();
-            string json = JsonConvert.SerializeObject(submissionInfo, Formatting.Indented);
+            string json = JsonSerializer.Serialize(submissionInfo, options: new JsonSerializerOptions { WriteIndented = true });
             Assert.NotNull(json);
         }
 
@@ -139,7 +139,7 @@ namespace SabreTools.RedumpLib.Test.Data
                 },
             };
 
-            string json = JsonConvert.SerializeObject(submissionInfo, Formatting.Indented);
+            string json = JsonSerializer.Serialize(submissionInfo, options: new JsonSerializerOptions { WriteIndented = true });
             Assert.NotNull(json);
         }
     }

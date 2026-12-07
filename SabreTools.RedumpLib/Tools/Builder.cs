@@ -4,7 +4,11 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+#if NET20 || NET35 || NET40 || NET452
 using Newtonsoft.Json;
+#else
+using System.Text.Json;
+#endif
 using SabreTools.RedumpLib.Data;
 using SabreTools.RedumpLib.Web;
 
@@ -34,7 +38,11 @@ namespace SabreTools.RedumpLib.Tools
             {
                 byte[] data = File.ReadAllBytes(path);
                 string dataString = Encoding.UTF8.GetString(data);
+#if NET20 || NET35 || NET40 || NET452
                 return JsonConvert.DeserializeObject<SubmissionInfo>(dataString);
+#else
+                return JsonSerializer.Deserialize<SubmissionInfo>(dataString);
+#endif
             }
             catch
             {
@@ -214,7 +222,7 @@ namespace SabreTools.RedumpLib.Tools
             if (string.IsNullOrEmpty(info.DiscIdentifiers.Version)
                 && discResponse.Version is not null)
             {
-                info.DiscIdentifiers.Version = $"(VERIFY THIS) {discResponse.Version}";;
+                info.DiscIdentifiers.Version = $"(VERIFY THIS) {discResponse.Version}"; ;
             }
 
             // Error Count

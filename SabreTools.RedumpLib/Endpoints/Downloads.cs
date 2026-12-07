@@ -1,19 +1,22 @@
 using System;
-using Newtonsoft.Json;
+#if NET20 || NET35 || NET40 || NET452
+using JsonPropertyNameAttribute = Newtonsoft.Json.JsonPropertyAttribute;
+#else
+using System.Text.Json.Serialization;
+#endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Endpoints
 {
-    [JsonObject("downloads")]
     public class Downloads
     {
-        [JsonProperty("database")]
+        [JsonPropertyName("database")]
         public bool? Database { get; set; }
 
-        [JsonProperty("pack")]
+        [JsonPropertyName("pack")]
         public PackType? Pack { get; set; }
 
-        [JsonProperty("system")]
+        [JsonPropertyName("system")]
         public PhysicalSystem? System { get; set; }
 
         /// <summary>

@@ -9,7 +9,11 @@ using System.Text;
 #endif
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+#if NET20 || NET35 || NET40 || NET452
 using Newtonsoft.Json;
+#else
+using System.Text.Json;
+#endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Web
@@ -146,7 +150,11 @@ namespace SabreTools.RedumpLib.Web
             try
             {
                 var cookies = _cookieContainer.GetCookies(new Uri("https://forum.redump.info"));
+#if NET20 || NET35 || NET40 || NET452
                 return JsonConvert.SerializeObject(cookies);
+#else
+                return JsonSerializer.Serialize(cookies);
+#endif
             }
             catch
             {
@@ -194,7 +202,11 @@ namespace SabreTools.RedumpLib.Web
             try
             {
                 // Deserialize the cookies to a cookie collection
+#if NET20 || NET35 || NET40 || NET452
                 var cookies = JsonConvert.DeserializeObject<CookieCollection>(json);
+#else
+                var cookies = JsonSerializer.Deserialize<CookieCollection>(json);
+#endif
                 if (cookies is null)
                     return false;
 
@@ -755,7 +767,11 @@ namespace SabreTools.RedumpLib.Web
             // Try to deserialize the data into a list of IDs
             try
             {
+#if NET20 || NET35 || NET40 || NET452
                 return JsonConvert.DeserializeObject<List<int>?>(dumpsPage);
+#else
+                return JsonSerializer.Deserialize<List<int>?>(dumpsPage);
+#endif
             }
             catch (Exception ex)
             {
@@ -1354,7 +1370,11 @@ namespace SabreTools.RedumpLib.Web
                 }
 
                 // Attempt to deserialize the data
+#if NET20 || NET35 || NET40 || NET452
                 var discResponse = JsonConvert.DeserializeObject<DiscResponse>(apiResponse!);
+#else
+                var discResponse = JsonSerializer.Deserialize<DiscResponse>(apiResponse!);
+#endif
                 if (discResponse is null)
                 {
                     ReportError($"Data from ID {paddedId} could not be parsed!");
