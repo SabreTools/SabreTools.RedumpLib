@@ -32,11 +32,19 @@ namespace SabreTools.RedumpLib.Endpoints
             switch (Subpath)
             {
                 case DiscSubpath.Cuesheet:
+                    ub.Path += "/cue";
+                    break;
                 case DiscSubpath.Edit:
+                    ub.Path += "/edit";
+                    break;
                 case DiscSubpath.SBI:
+                    ub.Path += "/sbi";
+                    break;
                 case DiscSubpath.LSD:
+                    ub.Path += "/lsd";
+                    break;
                 case DiscSubpath.DMI:
-                    ub.Path += $"/{Subpath.ShortName()}";
+                    ub.Path += "/dmi";
                     break;
 
                 // History and null are invalid for a disc page

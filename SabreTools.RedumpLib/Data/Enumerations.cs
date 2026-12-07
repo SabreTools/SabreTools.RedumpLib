@@ -49,23 +49,14 @@ namespace SabreTools.RedumpLib.Data
     /// </summary>
     public enum DiscSubpath
     {
-        [HumanReadable(LongName = "Cuesheet", ShortName = "cue")]
         Cuesheet = 1,
-
-        [HumanReadable(LongName = "Edit", ShortName = "edit")]
         Edit = 2,
 
         // Placeholder for the linked queue history page, not an actual subpath
-        [HumanReadable(LongName = "History", ShortName = "history")]
         History = 3,
 
-        [HumanReadable(LongName = "SBI", ShortName = "sbi")]
         SBI = 4,
-
-        [HumanReadable(LongName = "LSD", ShortName = "lsd")]
         LSD = 5,
-
-        [HumanReadable(LongName = "DMI", ShortName = "dmi")]
         DMI = 6,
     }
 
