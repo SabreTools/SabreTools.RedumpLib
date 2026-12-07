@@ -194,19 +194,10 @@ namespace SabreTools.RedumpLib.Data
     /// </summary>
     public enum PackType
     {
-        [HumanReadable(LongName = "CUES", ShortName = "cues")]
         Cuesheets = 1,
-
-        [HumanReadable(LongName = "DAT", ShortName = "datfile")]
         Datfile = 2,
-
-        [HumanReadable(LongName = "SBI", ShortName = "sbi")]
         Sbis = 3,
-
-        [HumanReadable(LongName = "BIOS", ShortName = "bios")]
         BiosDatfile = 4,
-
-        [HumanReadable(LongName = "Extras Datfile", ShortName = "extras")]
         ExtrasDatfile = 5,
     }
 
