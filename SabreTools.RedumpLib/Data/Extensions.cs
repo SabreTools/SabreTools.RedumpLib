@@ -206,18 +206,6 @@ namespace SabreTools.RedumpLib.Data
 
         #endregion
 
-        #region Disc Subpath
-
-        /// <summary>
-        /// Get the URL path part for a DiscSubpath
-        /// </summary>
-        /// <param name="discSubpath"></param>
-        /// <returns></returns>
-        public static string? ShortName(this DiscSubpath? discSubpath)
-            => AttributeHelper<DiscSubpath?>.GetHumanReadableAttribute(discSubpath)?.ShortName;
-
-        #endregion
-
         #region Disc Tag
 
         /// <summary>
