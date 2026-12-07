@@ -320,13 +320,8 @@ namespace SabreTools.RedumpLib.Data
     /// </summary>
     public enum YesNo
     {
-        [HumanReadable(LongName = "Yes/No")]
         NULL = 0,
-
-        [HumanReadable(LongName = "No")]
         No = 1,
-
-        [HumanReadable(LongName = "Yes")]
         Yes = 2,
     }
 }

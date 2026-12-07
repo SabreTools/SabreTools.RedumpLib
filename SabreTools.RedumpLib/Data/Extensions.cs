@@ -1157,7 +1157,15 @@ namespace SabreTools.RedumpLib.Data
         /// <param name="yesno"></param>
         /// <returns></returns>
         public static string LongName(this YesNo? yesno)
-            => AttributeHelper<YesNo?>.GetHumanReadableAttribute(yesno)?.LongName ?? "Yes/No";
+        {
+            return yesno switch
+            {
+                YesNo.NULL => "Yes/No",
+                YesNo.No => "No",
+                YesNo.Yes => "Yes",
+                _ => "Yes/No",
+            };
+        }
 
         /// <summary>
         /// Get the YesNo enum value for a given nullable boolean
