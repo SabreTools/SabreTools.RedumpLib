@@ -35,9 +35,13 @@ namespace SabreTools.RedumpLib.Endpoints
             switch (Subpath)
             {
                 case ListSubpath.Have:
+                    ub.Path += "/have";
+                    break;
                 case ListSubpath.Cuesheets:
+                    ub.Path += "/cues";
+                    break;
                 case ListSubpath.Datfile:
-                    ub.Path += $"/{Subpath.ShortName()}";
+                    ub.Path += "/datfile";
                     break;
 
                 // Nothing else is valid as a subpath
