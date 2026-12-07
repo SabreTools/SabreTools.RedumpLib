@@ -178,7 +178,11 @@ namespace SabreTools.RedumpLib.Data
             if (category is null || category.Length == 0)
                 return null;
 
+#if NET5_0_OR_GREATER
+            var categories = Enum.GetValues<DiscCategory>();
+#else
             var categories = (DiscCategory[])Enum.GetValues(typeof(DiscCategory));
+#endif
 
             // Check long names
             int index = Array.FindIndex(categories, c => category.Equals(c.LongName(), StringComparison.InvariantCultureIgnoreCase)
@@ -216,7 +220,11 @@ namespace SabreTools.RedumpLib.Data
             if (tag is null || tag.Length == 0)
                 return null;
 
+#if NET5_0_OR_GREATER
+            var tags = Enum.GetValues<DiscTag>();
+#else
             var tags = (DiscTag[])Enum.GetValues(typeof(DiscTag));
+#endif
 
             // Check long names
             int index = Array.FindIndex(tags, t => tag.Equals(t.LongName(), StringComparison.InvariantCultureIgnoreCase)
@@ -274,7 +282,11 @@ namespace SabreTools.RedumpLib.Data
             if (dumpStatus is null || dumpStatus.Length == 0)
                 return null;
 
+#if NET5_0_OR_GREATER
+            var dumpStatuses = Enum.GetValues<DumpStatus>();
+#else
             var dumpStatuses = (DumpStatus[])Enum.GetValues(typeof(DumpStatus));
+#endif
 
             // Check short names
             int index = Array.FindIndex(dumpStatuses, s => dumpStatus.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
@@ -376,7 +388,11 @@ namespace SabreTools.RedumpLib.Data
             if (mediaType is null || mediaType.Length == 0)
                 return null;
 
+#if NET5_0_OR_GREATER
+            var mediaTypes = Enum.GetValues<MediaType>();
+#else
             var mediaTypes = (MediaType[])Enum.GetValues(typeof(MediaType));
+#endif
 
             // Check short names
             int index = Array.FindIndex(mediaTypes, s => mediaType.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
@@ -706,7 +722,11 @@ namespace SabreTools.RedumpLib.Data
             if (sortCategory is null || sortCategory.Length == 0)
                 return null;
 
+#if NET5_0_OR_GREATER
+            var sortCategories = Enum.GetValues<SortCategory>();
+#else
             var sortCategories = (SortCategory[])Enum.GetValues(typeof(SortCategory));
+#endif
 
             // Check short names
             int index = Array.FindIndex(sortCategories, s => sortCategory.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
@@ -769,18 +789,22 @@ namespace SabreTools.RedumpLib.Data
             if (sortDirection is null || sortDirection.Length == 0)
                 return null;
 
-            var sortCategories = (SortDirection[])Enum.GetValues(typeof(SortDirection));
+#if NET5_0_OR_GREATER
+            var sortDirections = Enum.GetValues<SortDirection>();
+#else
+            var sortDirections = (SortDirection[])Enum.GetValues(typeof(SortDirection));
+#endif
 
             // Check short names
-            int index = Array.FindIndex(sortCategories, s => sortDirection.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(sortDirections, s => sortDirection.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
-                return sortCategories[index];
+                return sortDirections[index];
 
             // Check long names
-            index = Array.FindIndex(sortCategories, s => sortDirection.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
+            index = Array.FindIndex(sortDirections, s => sortDirection.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
                 || sortDirection.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
-                return sortCategories[index];
+                return sortDirections[index];
 
             return null;
         }
@@ -832,18 +856,22 @@ namespace SabreTools.RedumpLib.Data
             if (sortDirection is null || sortDirection.Length == 0)
                 return null;
 
-            var sortCategories = (SubmissionType[])Enum.GetValues(typeof(SubmissionType));
+#if NET5_0_OR_GREATER
+            var submissionTypes = Enum.GetValues<SubmissionType>();
+#else
+            var submissionTypes = (SubmissionType[])Enum.GetValues(typeof(SubmissionType));
+#endif
 
             // Check short names
-            int index = Array.FindIndex(sortCategories, s => sortDirection.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(submissionTypes, s => sortDirection.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
-                return sortCategories[index];
+                return submissionTypes[index];
 
             // Check long names
-            index = Array.FindIndex(sortCategories, s => sortDirection.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
+            index = Array.FindIndex(submissionTypes, s => sortDirection.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
                 || sortDirection.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
-                return sortCategories[index];
+                return submissionTypes[index];
 
             return null;
         }

@@ -1643,7 +1643,11 @@ namespace SabreTools.RedumpLib.Web
             PhysicalSystem[] systems)
         {
             // Determine if the pack type is valid
+#if NET5_0_OR_GREATER
+            if (!Enum.IsDefined(packType))
+#else
             if (!Enum.IsDefined(typeof(PackType), packType))
+#endif
             {
                 if (Debug) ReportDebug($"{packType} is not a recognized pack type, skipping...");
                 return [];
@@ -1674,7 +1678,11 @@ namespace SabreTools.RedumpLib.Web
             string? outDir)
         {
             // Determine if the pack type is valid
+#if NET5_0_OR_GREATER
+            if (!Enum.IsDefined(packType))
+#else
             if (!Enum.IsDefined(typeof(PackType), packType))
+#endif
             {
                 if (Debug) ReportDebug($"{packType} is not a recognized pack type, skipping...");
                 return false;
@@ -1704,7 +1712,11 @@ namespace SabreTools.RedumpLib.Web
             string? subfolder)
         {
             // Determine if the pack type is valid
+#if NET5_0_OR_GREATER
+            if (!Enum.IsDefined(packType))
+#else
             if (!Enum.IsDefined(typeof(PackType), packType))
+#endif
             {
                 if (Debug) ReportDebug($"{packType} is not a recognized pack type, skipping...");
                 return false;
