@@ -5,6 +5,7 @@ namespace SabreTools.RedumpLib.Attributes
     /// <summary>
     /// Generic attribute for human readable values
     /// </summary>
+    [AttributeUsage(AttributeTargets.Field)]
     public class HumanReadableAttribute : Attribute
     {
         /// <summary>
