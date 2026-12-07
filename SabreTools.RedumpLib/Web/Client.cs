@@ -1650,7 +1650,7 @@ namespace SabreTools.RedumpLib.Web
             }
 
             // Report the pack type being downloaded
-            ReportGeneric($"Downloading {packType.LongName()} packs");
+            ReportGeneric($"Downloading {packType} packs");
 
             var packsDictionary = new Dictionary<PhysicalSystem, byte[]>();
             foreach (var system in systems)
@@ -1681,7 +1681,7 @@ namespace SabreTools.RedumpLib.Web
             }
 
             // Report the pack type being downloaded
-            ReportGeneric($"Downloading {packType.LongName()} packs");
+            ReportGeneric($"Downloading {packType} packs");
 
             foreach (var system in systems)
             {
@@ -1711,7 +1711,7 @@ namespace SabreTools.RedumpLib.Web
             }
 
             // Report the pack type being downloaded
-            ReportGeneric($"Downloading {packType.LongName()} packs");
+            ReportGeneric($"Downloading {packType} packs");
 
             foreach (var system in systems)
             {

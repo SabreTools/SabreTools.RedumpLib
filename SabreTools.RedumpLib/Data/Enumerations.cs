@@ -113,13 +113,8 @@ namespace SabreTools.RedumpLib.Data
     /// </summary>
     public enum ListSubpath
     {
-        [HumanReadable(LongName = "Have", ShortName = "have")]
         Have = 1,
-
-        [HumanReadable(LongName = "Cuesheets", ShortName = "cues")]
         Cuesheets = 2,
-
-        [HumanReadable(LongName = "Datfile", ShortName = "datfile")]
         Datfile = 3,
     }
 
