@@ -20,13 +20,17 @@ namespace SabreTools.RedumpLib.Attributes
             if (Nullable.GetUnderlyingType(enumType) is not null)
                 enumType = Nullable.GetUnderlyingType(enumType);
 
+            // If the enum type is null
+            if (enumType is null)
+                return null;
+
             // If the value returns a null on ToString, just return null
             string? valueStr = value?.ToString();
             if (string.IsNullOrEmpty(valueStr))
                 return null;
 
             // Get the member info array
-            var memberInfos = enumType?.GetMember(valueStr);
+            var memberInfos = enumType.GetMember(valueStr);
             if (memberInfos is null)
                 return null;
 
