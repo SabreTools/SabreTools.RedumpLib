@@ -178,12 +178,11 @@ namespace SabreTools.RedumpLib.Data
             if (category is null || category.Length == 0)
                 return null;
 
-            category = category.ToLowerInvariant();
             var categories = (DiscCategory[])Enum.GetValues(typeof(DiscCategory));
 
             // Check long names
-            int index = Array.FindIndex(categories, c => category == c.LongName()?.ToLowerInvariant()
-                || category == c.LongName()?.Replace(" ", string.Empty)?.ToLowerInvariant());
+            int index = Array.FindIndex(categories, c => category.Equals(c.LongName(), StringComparison.InvariantCultureIgnoreCase)
+                || category.Equals(c.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return categories[index];
 
@@ -217,12 +216,11 @@ namespace SabreTools.RedumpLib.Data
             if (tag is null || tag.Length == 0)
                 return null;
 
-            tag = tag.ToLowerInvariant();
             var tags = (DiscTag[])Enum.GetValues(typeof(DiscTag));
 
             // Check long names
-            int index = Array.FindIndex(tags, t => tag == t.LongName()?.ToLowerInvariant()
-                || tag == t.LongName()?.Replace(" ", string.Empty)?.ToLowerInvariant());
+            int index = Array.FindIndex(tags, t => tag.Equals(t.LongName(), StringComparison.InvariantCultureIgnoreCase)
+                || tag.Equals(t.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return tags[index];
 
@@ -276,17 +274,16 @@ namespace SabreTools.RedumpLib.Data
             if (dumpStatus is null || dumpStatus.Length == 0)
                 return null;
 
-            dumpStatus = dumpStatus.ToLowerInvariant();
             var dumpStatuses = (DumpStatus[])Enum.GetValues(typeof(DumpStatus));
 
             // Check short names
-            int index = Array.FindIndex(dumpStatuses, s => dumpStatus == s.ShortName()?.ToLowerInvariant());
+            int index = Array.FindIndex(dumpStatuses, s => dumpStatus.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return dumpStatuses[index];
 
             // Check long names
-            index = Array.FindIndex(dumpStatuses, s => dumpStatus == s.LongName()?.ToLowerInvariant()
-                || dumpStatus == s.LongName()?.Replace(" ", string.Empty)?.ToLowerInvariant());
+            index = Array.FindIndex(dumpStatuses, s => dumpStatus.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
+                || dumpStatus.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return dumpStatuses[index];
 
@@ -312,21 +309,20 @@ namespace SabreTools.RedumpLib.Data
             if (lang is null || lang.Length == 0)
                 return null;
 
-            lang = lang.ToLowerInvariant();
             var languages = LanguageCode.AllLanguages;
 
             // Check ISO 639-1 codes
-            int index = Array.FindIndex(languages, l => lang == l.TwoLetterCode);
+            int index = Array.FindIndex(languages, l => lang.Equals(l.TwoLetterCode, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return languages[index];
 
             // Check standard ISO 639-2 codes
-            index = Array.FindIndex(languages, l => lang == l.ThreeLetterCode);
+            index = Array.FindIndex(languages, l => lang.Equals(l.ThreeLetterCode, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return languages[index];
 
             // Check alternate ISO 639-2 codes
-            index = Array.FindIndex(languages, l => lang == l.ThreeLetterCodeAlt);
+            index = Array.FindIndex(languages, l => lang.Equals(l.ThreeLetterCodeAlt, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return languages[index];
 
@@ -380,22 +376,18 @@ namespace SabreTools.RedumpLib.Data
             if (mediaType is null || mediaType.Length == 0)
                 return null;
 
-            mediaType = mediaType.ToLowerInvariant();
             var mediaTypes = (MediaType[])Enum.GetValues(typeof(MediaType));
 
             // Check short names
-            int index = Array.FindIndex(mediaTypes, s => mediaType == s.ShortName()?.ToLowerInvariant());
+            int index = Array.FindIndex(mediaTypes, s => mediaType.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return mediaTypes[index];
 
             // Check long names
-            index = Array.FindIndex(mediaTypes, s => mediaType == s.LongName()?.ToLowerInvariant()
-                || mediaType == s.LongName()?.Replace(" ", string.Empty)?.ToLowerInvariant()
-                || mediaType == s.LongName()?.Replace("-", string.Empty)?.ToLowerInvariant()
-                || mediaType == s.LongName()?
-                    .Replace(" ", string.Empty)?
-                    .Replace("-", string.Empty)?
-                    .ToLowerInvariant());
+            index = Array.FindIndex(mediaTypes, s => mediaType.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
+                || mediaType.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase)
+                || mediaType.Equals(s.LongName()?.Replace("-", string.Empty), StringComparison.InvariantCultureIgnoreCase)
+                || mediaType.Equals(s.LongName()?.Replace(" ", string.Empty)?.Replace("-", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return mediaTypes[index];
 
@@ -404,7 +396,7 @@ namespace SabreTools.RedumpLib.Data
                 return (MediaType)mediaTypeInt;
 
             // Special cases
-            return mediaType switch
+            return mediaType.ToLowerInvariant() switch
             {
                 "bd"
                     or "bdrom"
@@ -451,16 +443,14 @@ namespace SabreTools.RedumpLib.Data
             if (mediaType is null || mediaType.Length == 0)
                 return null;
 
-            mediaType = mediaType.ToLowerInvariant();
-
             // Check short names
-            int index = Array.FindIndex(PhysicalMediaType.AllMediaTypes, mt => mediaType == mt.Code?.ToLowerInvariant());
+            int index = Array.FindIndex(PhysicalMediaType.AllMediaTypes, mt => mediaType.Equals(mt.Code, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return PhysicalMediaType.AllMediaTypes[index];
 
             // Check long names
-            index = Array.FindIndex(PhysicalMediaType.AllMediaTypes, s => mediaType == s.Name.ToLowerInvariant()
-                || mediaType == s.Name.Replace(" ", string.Empty)?.ToLowerInvariant());
+            index = Array.FindIndex(PhysicalMediaType.AllMediaTypes, s => mediaType.Equals(s.Name, StringComparison.InvariantCultureIgnoreCase)
+                || mediaType.Equals(s.Name.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return PhysicalMediaType.AllMediaTypes[index];
 
@@ -579,10 +569,8 @@ namespace SabreTools.RedumpLib.Data
             if (system is null || system.Length == 0)
                 return null;
 
-            system = system.ToLowerInvariant();
-
             // Check codes
-            int index = Array.FindIndex(PhysicalSystem.AllSystems, s => system == s.Code?.ToLowerInvariant());
+            int index = Array.FindIndex(PhysicalSystem.AllSystems, s => system.Equals(s.Code, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return PhysicalSystem.AllSystems[index];
 
@@ -609,8 +597,6 @@ namespace SabreTools.RedumpLib.Data
             // No value means no match
             if (region is null || region.Length == 0)
                 return null;
-
-            region = region.ToLowerInvariant();
 
             // Check short names
             int index = Array.FindIndex(RegionCode.AllRegions, s => region.Equals(s.Code, StringComparison.InvariantCultureIgnoreCase));
@@ -720,17 +706,16 @@ namespace SabreTools.RedumpLib.Data
             if (sortCategory is null || sortCategory.Length == 0)
                 return null;
 
-            sortCategory = sortCategory.ToLowerInvariant();
             var sortCategories = (SortCategory[])Enum.GetValues(typeof(SortCategory));
 
             // Check short names
-            int index = Array.FindIndex(sortCategories, s => sortCategory == s.ShortName()?.ToLowerInvariant());
+            int index = Array.FindIndex(sortCategories, s => sortCategory.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortCategories[index];
 
             // Check long names
-            index = Array.FindIndex(sortCategories, s => sortCategory == s.LongName()?.ToLowerInvariant()
-                || sortCategory == s.LongName()?.Replace(" ", string.Empty)?.ToLowerInvariant());
+            index = Array.FindIndex(sortCategories, s => sortCategory.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
+                || sortCategory.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortCategories[index];
 
@@ -784,17 +769,16 @@ namespace SabreTools.RedumpLib.Data
             if (sortDirection is null || sortDirection.Length == 0)
                 return null;
 
-            sortDirection = sortDirection.ToLowerInvariant();
             var sortCategories = (SortDirection[])Enum.GetValues(typeof(SortDirection));
 
             // Check short names
-            int index = Array.FindIndex(sortCategories, s => sortDirection == s.ShortName()?.ToLowerInvariant());
+            int index = Array.FindIndex(sortCategories, s => sortDirection.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortCategories[index];
 
             // Check long names
-            index = Array.FindIndex(sortCategories, s => sortDirection == s.LongName()?.ToLowerInvariant()
-                || sortDirection == s.LongName()?.Replace(" ", string.Empty)?.ToLowerInvariant());
+            index = Array.FindIndex(sortCategories, s => sortDirection.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
+                || sortDirection.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortCategories[index];
 
@@ -848,17 +832,16 @@ namespace SabreTools.RedumpLib.Data
             if (sortDirection is null || sortDirection.Length == 0)
                 return null;
 
-            sortDirection = sortDirection.ToLowerInvariant();
             var sortCategories = (SubmissionType[])Enum.GetValues(typeof(SubmissionType));
 
             // Check short names
-            int index = Array.FindIndex(sortCategories, s => sortDirection == s.ShortName()?.ToLowerInvariant());
+            int index = Array.FindIndex(sortCategories, s => sortDirection.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortCategories[index];
 
             // Check long names
-            index = Array.FindIndex(sortCategories, s => sortDirection == s.LongName()?.ToLowerInvariant()
-                || sortDirection == s.LongName()?.Replace(" ", string.Empty)?.ToLowerInvariant());
+            index = Array.FindIndex(sortCategories, s => sortDirection.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
+                || sortDirection.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortCategories[index];
 
