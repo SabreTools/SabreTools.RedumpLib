@@ -6,7 +6,7 @@ namespace SabreTools.RedumpLib.Attributes
     /// Generic attribute for human readable values
     /// </summary>
     [AttributeUsage(AttributeTargets.Field)]
-    public class HumanReadableAttribute : Attribute
+    internal class HumanReadableAttribute : Attribute
     {
         /// <summary>
         /// Item is marked as obsolete or unusable

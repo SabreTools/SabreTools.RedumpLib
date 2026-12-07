@@ -2,7 +2,7 @@ using System;
 
 namespace SabreTools.RedumpLib.Attributes
 {
-    public static class AttributeHelper<T>
+    internal static class AttributeHelper<T>
     {
         /// <summary>
         /// Get the HumanReadableAttribute from a supported value
