@@ -13,7 +13,7 @@
         <Version>3.7.2</Version>
 
         <!-- Debug Properties -->
-        <!-- <VerifyReferenceTrimCompatibility>true</VerifyReferenceTrimCompatibility> -->
+        <VerifyReferenceTrimCompatibility>true</VerifyReferenceTrimCompatibility>
 
         <!-- Package Properties -->
         <Authors>Matt Nadareski</Authors>

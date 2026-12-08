@@ -1,7 +1,4 @@
 using System.Collections.Generic;
-#if NET5_0_OR_GREATER
-using System.Diagnostics.CodeAnalysis;
-#endif
 using System.Threading.Tasks;
 using SabreTools.RedumpLib.Data;
 
@@ -522,9 +519,6 @@ namespace SabreTools.RedumpLib.Web
         /// <param name="md5">Use MD5 value for searching; incomplatible with <paramref name="crc32"/> and <paramref name="sha1"/></param>
         /// <param name="sha1">Use CRC-32 value for searching; incomplatible with <paramref name="crc32"/> and <paramref name="md5"/></param>
         /// <returns>All disc IDs for the given query, empty on error</returns>
-#if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
-#endif
         public static async Task<List<int>> ListDiscsApiResults(
             this Client client,
             string? crc32 = null,

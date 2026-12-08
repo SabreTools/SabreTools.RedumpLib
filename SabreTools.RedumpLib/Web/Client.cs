@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-#if NET5_0_OR_GREATER
-using System.Diagnostics.CodeAnalysis;
-#endif
 using System.IO;
 using System.Net;
 #if NETCOREAPP
@@ -16,11 +13,28 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 #else
 using System.Text.Json;
+using System.Text.Json.Serialization;
 #endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Web
 {
+#if NET462_OR_GREATER || NETCOREAPP || NETSTANDARD2_0_OR_GREATER
+    /// <summary>
+    /// Serialization context for <see cref="CookieCollection"/>
+    /// </summary>
+    [JsonSerializable(typeof(CookieCollection))]
+    [JsonSourceGenerationOptions(WriteIndented = true)]
+    internal partial class CookieCollectionContext : JsonSerializerContext { }
+
+    /// <summary>
+    /// Serialization context for <see cref="List<int>"/>
+    /// </summary>
+    [JsonSerializable(typeof(List<int>))]
+    [JsonSourceGenerationOptions(WriteIndented = true)]
+    internal partial class ListIntContext : JsonSerializerContext { }
+#endif
+
 #pragma warning disable SYSLIB1045 // Convert to 'GeneratedRegexAttribute'.
     public class Client
     {
@@ -148,9 +162,6 @@ namespace SabreTools.RedumpLib.Web
         /// Export cookies to JSON format
         /// </summary>
         /// <returns>Cookies in JSON format on success, null on error</returns>
-#if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
-#endif
         public string? ExportCookies()
         {
             try
@@ -159,7 +170,7 @@ namespace SabreTools.RedumpLib.Web
 #if NET20 || NET35 || NET40 || NET452
                 return JsonConvert.SerializeObject(cookies);
 #else
-                return JsonSerializer.Serialize(cookies);
+                return JsonSerializer.Serialize(cookies, CookieCollectionContext.Default.CookieCollection);
 #endif
             }
             catch
@@ -174,9 +185,6 @@ namespace SabreTools.RedumpLib.Web
         /// </summary>
         /// <param name="file">File path to save cookies to</param>
         /// <returns>True if the file could be saved, false otherwise</returns>
-#if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
-#endif
         public bool SaveCookies(string file)
         {
             try
@@ -206,9 +214,6 @@ namespace SabreTools.RedumpLib.Web
         /// Import cookies from JSON format
         /// </summary>
         /// <returns>True if the JSON could be loaded, false otherwise</returns>
-#if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
-#endif
         public bool ImportCookies(string json)
         {
             try
@@ -217,7 +222,7 @@ namespace SabreTools.RedumpLib.Web
 #if NET20 || NET35 || NET40 || NET452
                 var cookies = JsonConvert.DeserializeObject<CookieCollection>(json);
 #else
-                var cookies = JsonSerializer.Deserialize<CookieCollection>(json);
+                var cookies = JsonSerializer.Deserialize(json, CookieCollectionContext.Default.CookieCollection);
 #endif
                 if (cookies is null)
                     return false;
@@ -241,9 +246,6 @@ namespace SabreTools.RedumpLib.Web
         /// </summary>
         /// <param name="file">File path to load cookies from</param>
         /// <returns>True if the file could be loaded, false otherwise</returns>
-#if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
-#endif
         public bool LoadCookies(string file)
         {
             try
@@ -758,9 +760,6 @@ namespace SabreTools.RedumpLib.Web
         /// </summary>
         /// <param name="endpoint">API discs endpoint to process</param>
         /// <returns>List of IDs from the endpoint, empty on none, null on error</returns>
-#if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
-#endif
         public async Task<List<int>?> CheckSingleDiscsApiEndpoint(Endpoints.Api endpoint)
         {
             // Ensure that the endpoint is for discs
@@ -788,7 +787,7 @@ namespace SabreTools.RedumpLib.Web
 #if NET20 || NET35 || NET40 || NET452
                 return JsonConvert.DeserializeObject<List<int>?>(dumpsPage);
 #else
-                return JsonSerializer.Deserialize<List<int>?>(dumpsPage);
+                return JsonSerializer.Deserialize<List<int>?>(dumpsPage, ListIntContext.Default.ListInt32);
 #endif
             }
             catch (Exception ex)
@@ -805,9 +804,6 @@ namespace SabreTools.RedumpLib.Web
         /// <param name="endpoint">API discs endpoint to process</param>
         /// <param name="discSubpaths">Set of subpaths to download if available, null for all</param>
         /// <returns>List of IDs from the endpoint, empty on none, null on error</returns>
-#if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
-#endif
         public async Task<List<int>?> CheckSingleDiscsApiEndpoint(
             string? outDir,
             Endpoints.Api endpoint,
@@ -1362,9 +1358,6 @@ namespace SabreTools.RedumpLib.Web
         /// <param name="endpoint">Disc endpoint to process</param>
         /// <returns>String containing the page contents if successful, null on error</returns>
         /// <remarks>This only includes the site page itself</remarks>
-#if NET5_0_OR_GREATER
-        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
-#endif
         public async Task<DiscResponse?> DownloadSingleDiscApiEndpoint(Endpoints.Api endpoint)
         {
             // Ensure that the endpoint is for discs
@@ -1397,7 +1390,7 @@ namespace SabreTools.RedumpLib.Web
 #if NET20 || NET35 || NET40 || NET452
                 var discResponse = JsonConvert.DeserializeObject<DiscResponse>(apiResponse!);
 #else
-                var discResponse = JsonSerializer.Deserialize<DiscResponse>(apiResponse!);
+                var discResponse = JsonSerializer.Deserialize(apiResponse!, DiscResponseContext.Default.DiscResponse);
 #endif
                 if (discResponse is null)
                 {

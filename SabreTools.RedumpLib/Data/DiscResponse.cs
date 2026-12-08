@@ -6,6 +6,15 @@ using System.Text.Json.Serialization;
 
 namespace SabreTools.RedumpLib.Data
 {
+#if NET462_OR_GREATER || NETCOREAPP || NETSTANDARD2_0_OR_GREATER
+    /// <summary>
+    /// Serialization context for <see cref="DiscResponse"/>
+    /// </summary>
+    [JsonSerializable(typeof(DiscResponse))]
+    [JsonSourceGenerationOptions(WriteIndented = true)]
+    internal partial class DiscResponseContext : JsonSerializerContext { }
+#endif
+
     /// <summary>
     /// Represents the data returned from an `/api/disc` query
     /// </summary>

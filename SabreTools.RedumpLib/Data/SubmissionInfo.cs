@@ -9,6 +9,15 @@ using SabreTools.RedumpLib.Data.Sections;
 
 namespace SabreTools.RedumpLib.Data
 {
+#if NET462_OR_GREATER || NETCOREAPP || NETSTANDARD2_0_OR_GREATER
+    /// <summary>
+    /// Serialization context for <see cref="SubmissionInfo"/>
+    /// </summary>
+    [JsonSerializable(typeof(SubmissionInfo))]
+    [JsonSourceGenerationOptions(WriteIndented = true)]
+    internal partial class SubmissionInfoContext : JsonSerializerContext { }
+#endif
+
     /// <summary>
     /// redump.info submission page information
     /// </summary>
