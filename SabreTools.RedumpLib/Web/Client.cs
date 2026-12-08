@@ -13,28 +13,11 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 #else
 using System.Text.Json;
-using System.Text.Json.Serialization;
 #endif
 using SabreTools.RedumpLib.Data;
 
 namespace SabreTools.RedumpLib.Web
 {
-#if NET462_OR_GREATER || NETCOREAPP || NETSTANDARD2_0_OR_GREATER
-    /// <summary>
-    /// Serialization context for <see cref="CookieCollection"/>
-    /// </summary>
-    [JsonSerializable(typeof(CookieCollection))]
-    [JsonSourceGenerationOptions(WriteIndented = true)]
-    internal partial class CookieCollectionContext : JsonSerializerContext { }
-
-    /// <summary>
-    /// Serialization context for <see cref="List<int>"/>
-    /// </summary>
-    [JsonSerializable(typeof(List<int>))]
-    [JsonSourceGenerationOptions(WriteIndented = true)]
-    internal partial class ListIntContext : JsonSerializerContext { }
-#endif
-
 #pragma warning disable SYSLIB1045 // Convert to 'GeneratedRegexAttribute'.
     public class Client
     {
@@ -170,7 +153,7 @@ namespace SabreTools.RedumpLib.Web
 #if NET20 || NET35 || NET40 || NET452
                 return JsonConvert.SerializeObject(cookies);
 #else
-                return JsonSerializer.Serialize(cookies, CookieCollectionContext.Default.CookieCollection);
+                return JsonSerializer.Serialize(cookies, RedumpSerializationContext.Default.CookieCollection);
 #endif
             }
             catch
@@ -222,7 +205,7 @@ namespace SabreTools.RedumpLib.Web
 #if NET20 || NET35 || NET40 || NET452
                 var cookies = JsonConvert.DeserializeObject<CookieCollection>(json);
 #else
-                var cookies = JsonSerializer.Deserialize(json, CookieCollectionContext.Default.CookieCollection);
+                var cookies = JsonSerializer.Deserialize(json, RedumpSerializationContext.Default.CookieCollection);
 #endif
                 if (cookies is null)
                     return false;
@@ -787,7 +770,7 @@ namespace SabreTools.RedumpLib.Web
 #if NET20 || NET35 || NET40 || NET452
                 return JsonConvert.DeserializeObject<List<int>?>(dumpsPage);
 #else
-                return JsonSerializer.Deserialize<List<int>?>(dumpsPage, ListIntContext.Default.ListInt32);
+                return JsonSerializer.Deserialize<List<int>?>(dumpsPage, RedumpSerializationContext.Default.ListInt32);
 #endif
             }
             catch (Exception ex)
@@ -1390,7 +1373,7 @@ namespace SabreTools.RedumpLib.Web
 #if NET20 || NET35 || NET40 || NET452
                 var discResponse = JsonConvert.DeserializeObject<DiscResponse>(apiResponse!);
 #else
-                var discResponse = JsonSerializer.Deserialize(apiResponse!, DiscResponseContext.Default.DiscResponse);
+                var discResponse = JsonSerializer.Deserialize(apiResponse!, RedumpSerializationContext.Default.DiscResponse);
 #endif
                 if (discResponse is null)
                 {

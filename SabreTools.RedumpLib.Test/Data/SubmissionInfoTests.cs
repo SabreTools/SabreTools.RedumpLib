@@ -13,7 +13,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public void DefaultSerializationTest()
         {
             var submissionInfo = new SubmissionInfo();
-            string json = JsonSerializer.Serialize(submissionInfo, options: new JsonSerializerOptions { WriteIndented = true });
+            string json = JsonSerializer.Serialize(submissionInfo, new RedumpSerializationContext(new JsonSerializerOptions { WriteIndented = true }).SubmissionInfo);
             Assert.NotNull(json);
         }
 
@@ -139,7 +139,7 @@ namespace SabreTools.RedumpLib.Test.Data
                 },
             };
 
-            string json = JsonSerializer.Serialize(submissionInfo, options: new JsonSerializerOptions { WriteIndented = true });
+            string json = JsonSerializer.Serialize(submissionInfo, new RedumpSerializationContext(new JsonSerializerOptions { WriteIndented = true }).SubmissionInfo);
             Assert.NotNull(json);
         }
     }
