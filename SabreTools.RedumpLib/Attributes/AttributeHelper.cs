@@ -1,4 +1,7 @@
 using System;
+#if NET5_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
+#endif
 
 namespace SabreTools.RedumpLib.Attributes
 {
@@ -9,6 +12,9 @@ namespace SabreTools.RedumpLib.Attributes
         /// </summary>
         /// <param name="value">Value to use</param>
         /// <returns>HumanReadableAttribute attached to the value</returns>
+#if NET5_0_OR_GREATER
+        [UnconditionalSuppressMessage("TrimAnalysis", "IL2090", Justification = "Guaranteed to only be used with types in this library")]
+#endif
         public static HumanReadableAttribute? GetHumanReadableAttribute(T value)
         {
             // Null value in, null value out
