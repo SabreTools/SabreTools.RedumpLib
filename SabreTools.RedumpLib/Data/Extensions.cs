@@ -158,37 +158,39 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Get the Redump longnames for each known category
         /// </summary>
-        public static string? LongName(this DiscCategory category)
-            => ((DiscCategory?)category).LongName();
+        public static string? LongName(this DiscCategory discCategory)
+            => ((DiscCategory?)discCategory).LongName();
 
         /// <summary>
         /// Get the Redump longnames for each known category
         /// </summary>
-        public static string? LongName(this DiscCategory? category)
-            => AttributeHelper<DiscCategory?>.GetHumanReadableAttribute(category)?.LongName;
+        public static string? LongName(this DiscCategory? discCategory)
+            => AttributeHelper<DiscCategory?>.GetHumanReadableAttribute(discCategory)?.LongName;
 
         /// <summary>
         /// Get the Category enum value for a given string
         /// </summary>
-        /// <param name="category">String value to convert</param>
+        /// <param name="discCategory">String value to convert</param>
         /// <returns>Category represented by the string, if possible</returns>
-        public static DiscCategory? ToDiscCategory(this string? category)
+        public static DiscCategory? ToDiscCategory(this string? discCategory)
         {
             // No value means no match
-            if (category is null || category.Length == 0)
+            if (discCategory is null || discCategory.Length == 0)
                 return null;
 
+            // Cache all enum and string values
 #if NET5_0_OR_GREATER
-            var categories = Enum.GetValues<DiscCategory>();
+            var discCategories = Enum.GetValues<DiscCategory>();
 #else
-            var categories = (DiscCategory[])Enum.GetValues(typeof(DiscCategory));
+            var discCategories = (DiscCategory[])Enum.GetValues(typeof(DiscCategory));
 #endif
+            var longNames = Array.ConvertAll(discCategories, dc => dc.LongName());
 
             // Check long names
-            int index = Array.FindIndex(categories, c => category.Equals(c.LongName(), StringComparison.InvariantCultureIgnoreCase)
-                || category.Equals(c.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(longNames, dc => discCategory.Equals(dc, StringComparison.InvariantCultureIgnoreCase)
+                || discCategory.Equals(dc?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
-                return categories[index];
+                return discCategories[index];
 
             return null;
         }
@@ -200,37 +202,39 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Get the Redump longnames for each known tag
         /// </summary>
-        public static string? LongName(this DiscTag tag)
-            => ((DiscTag?)tag).LongName();
+        public static string? LongName(this DiscTag discTag)
+            => ((DiscTag?)discTag).LongName();
 
         /// <summary>
         /// Get the Redump longnames for each known tag
         /// </summary>
-        public static string? LongName(this DiscTag? tag)
-            => AttributeHelper<DiscTag?>.GetHumanReadableAttribute(tag)?.LongName;
+        public static string? LongName(this DiscTag? discTag)
+            => AttributeHelper<DiscTag?>.GetHumanReadableAttribute(discTag)?.LongName;
 
         /// <summary>
         /// Get the DiscTag enum value for a given string
         /// </summary>
-        /// <param name="tag">String value to convert</param>
+        /// <param name="discTag">String value to convert</param>
         /// <returns>DiscTag represented by the string, if possible</returns>
-        public static DiscTag? ToDiscTag(this string? tag)
+        public static DiscTag? ToDiscTag(this string? discTag)
         {
             // No value means no match
-            if (tag is null || tag.Length == 0)
+            if (discTag is null || discTag.Length == 0)
                 return null;
 
+            // Cache all enum and string values
 #if NET5_0_OR_GREATER
-            var tags = Enum.GetValues<DiscTag>();
+            var discTags = Enum.GetValues<DiscTag>();
 #else
-            var tags = (DiscTag[])Enum.GetValues(typeof(DiscTag));
+            var discTags = (DiscTag[])Enum.GetValues(typeof(DiscTag));
 #endif
+            var longNames = Array.ConvertAll(discTags, dt => dt.LongName());
 
             // Check long names
-            int index = Array.FindIndex(tags, t => tag.Equals(t.LongName(), StringComparison.InvariantCultureIgnoreCase)
-                || tag.Equals(t.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(longNames, dt => discTag.Equals(dt, StringComparison.InvariantCultureIgnoreCase)
+                || discTag.Equals(dt?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
-                return tags[index];
+                return discTags[index];
 
             return null;
         }
@@ -282,20 +286,23 @@ namespace SabreTools.RedumpLib.Data
             if (dumpStatus is null || dumpStatus.Length == 0)
                 return null;
 
+            // Cache all enum and string values
 #if NET5_0_OR_GREATER
             var dumpStatuses = Enum.GetValues<DumpStatus>();
 #else
             var dumpStatuses = (DumpStatus[])Enum.GetValues(typeof(DumpStatus));
 #endif
+            var shortNames = Array.ConvertAll(dumpStatuses, ds => ds.ShortName());
+            var longNames = Array.ConvertAll(dumpStatuses, ds => ds.LongName());
 
             // Check short names
-            int index = Array.FindIndex(dumpStatuses, s => dumpStatus.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(shortNames, ds => dumpStatus.Equals(ds, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return dumpStatuses[index];
 
             // Check long names
-            index = Array.FindIndex(dumpStatuses, s => dumpStatus.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
-                || dumpStatus.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            index = Array.FindIndex(longNames, ds => dumpStatus.Equals(ds, StringComparison.InvariantCultureIgnoreCase)
+                || dumpStatus.Equals(ds?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return dumpStatuses[index];
 
@@ -388,22 +395,25 @@ namespace SabreTools.RedumpLib.Data
             if (mediaType is null || mediaType.Length == 0)
                 return null;
 
+            // Cache all enum and string values
 #if NET5_0_OR_GREATER
             var mediaTypes = Enum.GetValues<MediaType>();
 #else
             var mediaTypes = (MediaType[])Enum.GetValues(typeof(MediaType));
 #endif
+            var shortNames = Array.ConvertAll(mediaTypes, mt => mt.ShortName());
+            var longNames = Array.ConvertAll(mediaTypes, mt => mt.LongName());
 
             // Check short names
-            int index = Array.FindIndex(mediaTypes, s => mediaType.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(shortNames, mt => mediaType.Equals(mt, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return mediaTypes[index];
 
             // Check long names
-            index = Array.FindIndex(mediaTypes, s => mediaType.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
-                || mediaType.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase)
-                || mediaType.Equals(s.LongName()?.Replace("-", string.Empty), StringComparison.InvariantCultureIgnoreCase)
-                || mediaType.Equals(s.LongName()?.Replace(" ", string.Empty)?.Replace("-", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            index = Array.FindIndex(longNames, mt => mediaType.Equals(mt, StringComparison.InvariantCultureIgnoreCase)
+                || mediaType.Equals(mt?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase)
+                || mediaType.Equals(mt?.Replace("-", string.Empty), StringComparison.InvariantCultureIgnoreCase)
+                || mediaType.Equals(mt?.Replace(" ", string.Empty)?.Replace("-", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return mediaTypes[index];
 
@@ -451,22 +461,22 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Get the PhysicalMediaType enum value for a given string
         /// </summary>
-        /// <param name="mediaType">String value to convert</param>
+        /// <param name="physicalMediaType">String value to convert</param>
         /// <returns>PhysicalMediaType represented by the string, if possible</returns>
-        public static PhysicalMediaType? ToPhysicalMediaType(this string? mediaType)
+        public static PhysicalMediaType? ToPhysicalMediaType(this string? physicalMediaType)
         {
             // No value means no match
-            if (mediaType is null || mediaType.Length == 0)
+            if (physicalMediaType is null || physicalMediaType.Length == 0)
                 return null;
 
             // Check short names
-            int index = Array.FindIndex(PhysicalMediaType.AllMediaTypes, mt => mediaType.Equals(mt.Code, StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(PhysicalMediaType.AllMediaTypes, pmt => physicalMediaType.Equals(pmt.Code, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return PhysicalMediaType.AllMediaTypes[index];
 
             // Check long names
-            index = Array.FindIndex(PhysicalMediaType.AllMediaTypes, s => mediaType.Equals(s.Name, StringComparison.InvariantCultureIgnoreCase)
-                || mediaType.Equals(s.Name.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            index = Array.FindIndex(PhysicalMediaType.AllMediaTypes, pmt => physicalMediaType.Equals(pmt.Name, StringComparison.InvariantCultureIgnoreCase)
+                || physicalMediaType.Equals(pmt.Name.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return PhysicalMediaType.AllMediaTypes[index];
 
@@ -480,66 +490,66 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Determine if a system is okay if it's not detected by Windows
         /// </summary>
-        /// <param name="system">PhysicalSystem value to check</param>
+        /// <param name="physicalSystem">PhysicalSystem value to check</param>
         /// <returns>True if Windows show see a disc when dumping, false otherwise</returns>
-        public static bool DetectedByWindows(this PhysicalSystem? system)
+        public static bool DetectedByWindows(this PhysicalSystem? physicalSystem)
         {
             // Disc-Based Consoles
-            if (system == PhysicalSystem.AppleBandaiPippin)
+            if (physicalSystem == PhysicalSystem.AppleBandaiPippin)
                 return false;
-            else if (system == PhysicalSystem.AtariJaguarCDInteractiveMultimediaSystem)
+            else if (physicalSystem == PhysicalSystem.AtariJaguarCDInteractiveMultimediaSystem)
                 return false;
-            else if (system == PhysicalSystem.BandaiPlaydiaQuickInteractiveSystem)
+            else if (physicalSystem == PhysicalSystem.BandaiPlaydiaQuickInteractiveSystem)
                 return false;
-            else if (system == PhysicalSystem.HasbroVideoNow)
+            else if (physicalSystem == PhysicalSystem.HasbroVideoNow)
                 return false;
-            else if (system == PhysicalSystem.HasbroVideoNowColor)
+            else if (physicalSystem == PhysicalSystem.HasbroVideoNowColor)
                 return false;
-            else if (system == PhysicalSystem.HasbroVideoNowJr)
+            else if (physicalSystem == PhysicalSystem.HasbroVideoNowJr)
                 return false;
-            else if (system == PhysicalSystem.HasbroVideoNowXP)
+            else if (physicalSystem == PhysicalSystem.HasbroVideoNowXP)
                 return false;
-            else if (system == PhysicalSystem.NintendoGameCube)
+            else if (physicalSystem == PhysicalSystem.NintendoGameCube)
                 return false;
-            else if (system == PhysicalSystem.NintendoWii)
+            else if (physicalSystem == PhysicalSystem.NintendoWii)
                 return false;
-            else if (system == PhysicalSystem.NintendoWiiU)
+            else if (physicalSystem == PhysicalSystem.NintendoWiiU)
                 return false;
-            else if (system == PhysicalSystem.Panasonic3DOInteractiveMultiplayer)
+            else if (physicalSystem == PhysicalSystem.Panasonic3DOInteractiveMultiplayer)
                 return false;
-            else if (system == PhysicalSystem.PhilipsCDi)
+            else if (physicalSystem == PhysicalSystem.PhilipsCDi)
                 return false;
-            else if (system == PhysicalSystem.PioneerLaserActive)
+            else if (physicalSystem == PhysicalSystem.PioneerLaserActive)
                 return false;
-            else if (system == PhysicalSystem.MarkerDiscBasedConsoleEnd)
+            else if (physicalSystem == PhysicalSystem.MarkerDiscBasedConsoleEnd)
                 return false;
 
             // Computers
-            if (system == PhysicalSystem.AppleMacintosh)
+            if (physicalSystem == PhysicalSystem.AppleMacintosh)
                 return false;
-            else if (system == PhysicalSystem.MarkerComputerEnd)
+            else if (physicalSystem == PhysicalSystem.MarkerComputerEnd)
                 return false;
 
             // Arcade
-            if (system == PhysicalSystem.AmericanLaserGames3DO)
+            if (physicalSystem == PhysicalSystem.AmericanLaserGames3DO)
                 return false;
-            else if (system == PhysicalSystem.Atari3DO)
+            else if (physicalSystem == PhysicalSystem.Atari3DO)
                 return false;
-            else if (system == PhysicalSystem.NewJatreCDi)
+            else if (physicalSystem == PhysicalSystem.NewJatreCDi)
                 return false;
-            else if (system == PhysicalSystem.PanasonicM2)
+            else if (physicalSystem == PhysicalSystem.PanasonicM2)
                 return false;
-            else if (system == PhysicalSystem.MarkerArcadeEnd)
+            else if (physicalSystem == PhysicalSystem.MarkerArcadeEnd)
                 return false;
 
             // Other
-            if (system == PhysicalSystem.DatelPlayStationCheatDeviceUpdates)
+            if (physicalSystem == PhysicalSystem.DatelPlayStationCheatDeviceUpdates)
                 return false;
-            else if (system == PhysicalSystem.SuperAudioCD)
+            else if (physicalSystem == PhysicalSystem.SuperAudioCD)
                 return false;
-            else if (system == PhysicalSystem.MarkerOtherEnd)
+            else if (physicalSystem == PhysicalSystem.MarkerOtherEnd)
                 return false;
-            else if (system == null)
+            else if (physicalSystem == null)
                 return false;
 
             return true;
@@ -548,17 +558,17 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Determine if a system is considered XGD
         /// </summary>
-        /// <param name="system">PhysicalSystem value to check</param>
+        /// <param name="physicalSystem">PhysicalSystem value to check</param>
         /// <returns>True if the system is XGD, false otherwise</returns>
-        public static bool IsXGD(this PhysicalSystem? system)
+        public static bool IsXGD(this PhysicalSystem? physicalSystem)
         {
-            if (system == PhysicalSystem.MicrosoftXbox)
+            if (physicalSystem == PhysicalSystem.MicrosoftXbox)
                 return true;
-            else if (system == PhysicalSystem.MicrosoftXbox360)
+            else if (physicalSystem == PhysicalSystem.MicrosoftXbox360)
                 return true;
-            else if (system == PhysicalSystem.MicrosoftXboxOne)
+            else if (physicalSystem == PhysicalSystem.MicrosoftXboxOne)
                 return true;
-            else if (system == PhysicalSystem.MicrosoftXboxSeriesXS)
+            else if (physicalSystem == PhysicalSystem.MicrosoftXboxSeriesXS)
                 return true;
 
             return false;
@@ -577,22 +587,22 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Get the PhysicalSystem enum value for a given string
         /// </summary>
-        /// <param name="system">String value to convert</param>
+        /// <param name="physicalSystem">String value to convert</param>
         /// <returns>PhysicalSystem represented by the string, if possible</returns>
-        public static PhysicalSystem? ToPhysicalSystem(this string? system)
+        public static PhysicalSystem? ToPhysicalSystem(this string? physicalSystem)
         {
             // No value means no match
-            if (system is null || system.Length == 0)
+            if (physicalSystem is null || physicalSystem.Length == 0)
                 return null;
 
             // Check codes
-            int index = Array.FindIndex(PhysicalSystem.AllSystems, s => system.Equals(s.Code, StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(PhysicalSystem.AllSystems, s => physicalSystem.Equals(s.Code, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return PhysicalSystem.AllSystems[index];
 
             // Check names
-            index = Array.FindIndex(PhysicalSystem.AllSystems, s => system.Equals(s.Name, StringComparison.InvariantCultureIgnoreCase)
-                || system.Equals(s.Name.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            index = Array.FindIndex(PhysicalSystem.AllSystems, s => physicalSystem.Equals(s.Name, StringComparison.InvariantCultureIgnoreCase)
+                || physicalSystem.Equals(s.Name.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return PhysicalSystem.AllSystems[index];
 
@@ -606,22 +616,22 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Get the RegionCode value for a given string
         /// </summary>
-        /// <param name="region">String value to convert</param>
+        /// <param name="regionCode">String value to convert</param>
         /// <returns>Region represented by the string, if possible</returns>
-        public static RegionCode? ToRegionCode(this string? region)
+        public static RegionCode? ToRegionCode(this string? regionCode)
         {
             // No value means no match
-            if (region is null || region.Length == 0)
+            if (regionCode is null || regionCode.Length == 0)
                 return null;
 
             // Check short names
-            int index = Array.FindIndex(RegionCode.AllRegions, s => region.Equals(s.Code, StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(RegionCode.AllRegions, rc => regionCode.Equals(rc.Code, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return RegionCode.AllRegions[index];
 
             // Check long names
-            index = Array.FindIndex(RegionCode.AllRegions, s => region.Equals(s.Name, StringComparison.InvariantCultureIgnoreCase)
-                || region.Equals(s.Name.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            index = Array.FindIndex(RegionCode.AllRegions, rc => regionCode.Equals(rc.Name, StringComparison.InvariantCultureIgnoreCase)
+                || regionCode.Equals(rc.Name.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return RegionCode.AllRegions[index];
 
@@ -722,20 +732,23 @@ namespace SabreTools.RedumpLib.Data
             if (sortCategory is null || sortCategory.Length == 0)
                 return null;
 
+            // Cache all enum and string values
 #if NET5_0_OR_GREATER
             var sortCategories = Enum.GetValues<SortCategory>();
 #else
             var sortCategories = (SortCategory[])Enum.GetValues(typeof(SortCategory));
 #endif
+            var shortNames = Array.ConvertAll(sortCategories, sc => sc.ShortName());
+            var longNames = Array.ConvertAll(sortCategories, sc => sc.LongName());
 
             // Check short names
-            int index = Array.FindIndex(sortCategories, s => sortCategory.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(shortNames, sc => sortCategory.Equals(sc, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortCategories[index];
 
             // Check long names
-            index = Array.FindIndex(sortCategories, s => sortCategory.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
-                || sortCategory.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            index = Array.FindIndex(longNames, sc => sortCategory.Equals(sc, StringComparison.InvariantCultureIgnoreCase)
+                || sortCategory.Equals(sc?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortCategories[index];
 
@@ -789,20 +802,23 @@ namespace SabreTools.RedumpLib.Data
             if (sortDirection is null || sortDirection.Length == 0)
                 return null;
 
+            // Cache all enum and string values
 #if NET5_0_OR_GREATER
             var sortDirections = Enum.GetValues<SortDirection>();
 #else
             var sortDirections = (SortDirection[])Enum.GetValues(typeof(SortDirection));
 #endif
+            var shortNames = Array.ConvertAll(sortDirections, sd => sd.ShortName());
+            var longNames = Array.ConvertAll(sortDirections, sd => sd.LongName());
 
             // Check short names
-            int index = Array.FindIndex(sortDirections, s => sortDirection.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(shortNames, sd => sortDirection.Equals(sd, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortDirections[index];
 
             // Check long names
-            index = Array.FindIndex(sortDirections, s => sortDirection.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
-                || sortDirection.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            index = Array.FindIndex(longNames, sd => sortDirection.Equals(sd, StringComparison.InvariantCultureIgnoreCase)
+                || sortDirection.Equals(sd?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return sortDirections[index];
 
@@ -856,20 +872,23 @@ namespace SabreTools.RedumpLib.Data
             if (sortDirection is null || sortDirection.Length == 0)
                 return null;
 
+            // Cache all enum and string values
 #if NET5_0_OR_GREATER
             var submissionTypes = Enum.GetValues<SubmissionType>();
 #else
             var submissionTypes = (SubmissionType[])Enum.GetValues(typeof(SubmissionType));
 #endif
+            var shortNames = Array.ConvertAll(submissionTypes, st => st.ShortName());
+            var longNames = Array.ConvertAll(submissionTypes, st => st.LongName());
 
             // Check short names
-            int index = Array.FindIndex(submissionTypes, s => sortDirection.Equals(s.ShortName(), StringComparison.InvariantCultureIgnoreCase));
+            int index = Array.FindIndex(shortNames, st => sortDirection.Equals(st, StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return submissionTypes[index];
 
             // Check long names
-            index = Array.FindIndex(submissionTypes, s => sortDirection.Equals(s.LongName(), StringComparison.InvariantCultureIgnoreCase)
-                || sortDirection.Equals(s.LongName()?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
+            index = Array.FindIndex(longNames, st => sortDirection.Equals(st, StringComparison.InvariantCultureIgnoreCase)
+                || sortDirection.Equals(st?.Replace(" ", string.Empty), StringComparison.InvariantCultureIgnoreCase));
             if (index > -1)
                 return submissionTypes[index];
 
