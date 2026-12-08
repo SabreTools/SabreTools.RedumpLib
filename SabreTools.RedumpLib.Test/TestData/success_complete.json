@@ -1,96 +1,102 @@
 {
-    "schema_version": 3,
-    "common_disc_info":
-    {
-        "d_system": "ajcd",
-        "d_media": "cd",
-        "d_title": "Test Title",
-        "d_title_foreign": "Foreign Title",
-        "d_number": "1",
-        "d_label": "Install",
-        "d_category": "Games",
-        "d_region": "U",
-        "d_languages":
-        [
-            "en",
-            "fr",
-            "es"
-        ],
-        "d_languages_selection": [],
-        "d_serial": "Serial",
-        "d_ring_0_ma1": "Ringcode 0 Layer 0",
-        "d_ring_0_ma1_sid": "SID 0 Layer 0",
-        "d_ring_0_ts1": "Toolstamp 0 Layer 0",
-        "d_ring_0_mo1_sid": "Mould SID 0 Layer 0",
-        "d_ring_0_mo1": "Additional Mould 0 Layer 0",
-        "d_ring_0_ma2": "Ringcode 0 Layer 1",
-        "d_ring_0_ma2_sid": "SID 0 Layer 1",
-        "d_ring_0_ts2": "Toolstamp 0 Layer 1",
-        "d_ring_0_mo2_sid": "Mould SID 0 Layer 1",
-        "d_ring_0_mo2": "Additional Mould 0 Layer 1",
-        "d_ring_0_ma3": "Ringcode 0 Layer 2",
-        "d_ring_0_ma3_sid": "SID 0 Layer 2",
-        "d_ring_0_ts3": "Toolstamp 0 Layer 2",
-        "d_ring_0_ma4": "Ringcode 0 Layer 3",
-        "d_ring_0_ma4_sid": "SID 0 Layer 2",
-        "d_ring_0_ts4": "Toolstamp 0 Layer 2",
-        "d_ring_0_offsets": "-22",
-        "d_ring_0_0_value": "-21",
-        "d_barcode": "0 12345 67890 1",
-        "d_date": "1980-01-01",
-        "d_errors": "0",
-        "d_comments": "This is a comment\nwith a newline",
-        "d_contents": "These are contents, sorry"
-    },
-    "versions_and_editions":
-    {
-        "d_version": "1.0.0.0",
-        "d_version_datfile": "1.00",
-        "d_editions_text": "Demo"
-
-    },
-    "edc":
-    {
-        "d_edc": false
-    },
-    "parent_clone_relationship":
-    {
-        "d_parent_id": "12345",
-        "d_is_regional_parent": false
-    },
-    "extras":
-    {
-        "d_pvd": "Pretend\nthis\nis\na\nPVD",
-        "d_d1_key": "Disc key",
-        "d_d2_key": "Disc ID",
-        "d_pic_data": "Pretend\nthis\nis\na\nPIC",
-        "d_header": "Pretend\nthis\nis\na\nHeader",
-        "d_bca": "Pretend\nthis\nis\na\nBCA",
-        "d_ssranges": "Pretend\nthis\nis\na\nsecurity_range"
-    },
-    "copy_protection":
-    {
-        "d_protection_a": false,
-        "d_protection_1": false,
-        "d_libcrypt": "Definitely\nLibCrypt\nData",
-        "d_protection": "Super easy to find protection",
-        "d_securom": "Definitely\nSecuROM\nData"
-    },
-    "tracks_and_write_offsets":
-    {
-        "d_tracks": "Hash data",
-        "d_cue": "Real cuesheet",
-        "d_offset_text": "-22"
-    },
-    "size_and_checksums":
-    {
-        "d_layerbreak": 1,
-        "d_layerbreak_2": 2,
-        "d_layerbreak_3": 3,
-        "d_pic_identifier": "Pretend\nthis\nis\na\nPIC",
-        "d_size": 123456,
-        "d_crc32": "cbf43926",
-        "d_md5": "d41d8cd98f00b204e9800998ecf8427e",
-        "d_sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
-    }
+  "schema_version": 1,
+  "disc_identity": {
+    "system_code": "PC",
+    "media_type": "cd",
+    "category": "Games",
+    "tags": null,
+    "title": "Game Title",
+    "title_foreign": "Foreign Game Title",
+    "disc_number": "1",
+    "disc_title": "Install Disc",
+    "disc_title_foreign": "Foreign Install Disc",
+    "filename_suffix": "(Alt)"
+  },
+  "regions_and_languages": {
+    "regions": [
+      "xw"
+    ],
+    "languages": [
+      "en",
+      "es",
+      "fr"
+    ]
+  },
+  "disc_identifiers": {
+    "serial": "Disc Serial",
+    "edition": "Rerelease",
+    "edition_foreign": "Foreign Rerelease",
+    "barcode": "UPC Barcode",
+    "version": "Original",
+    "error_count": "0",
+    "exe_date": "19xx-xx-xx",
+    "internal_serial": "ISN",
+    "volume_label": "CDROM",
+    "edc": "Yes",
+    "layerbreak": [
+      0,
+      1,
+      2
+    ],
+    "disc_id": "Disc ID",
+    "disc_key": "Disc key",
+    "universal_hash": "SHA-1 hash"
+  },
+  "ring_codes": {
+    "layer_0_mastering_code": "L0 Mastering Ring",
+    "layer_0_mastering_sid": "L0 Mastering SID",
+    "layer_0_toolstamps": "L0 Toolstamp",
+    "layer_0_mould_sids": "L0 Mould SID",
+    "layer_0_additional_moulds": "L0 Additional Mould",
+    "layer_1_mastering_code": "L1 Mastering Ring",
+    "layer_1_mastering_sid": "L1 Mastering SID",
+    "layer_1_toolstamps": "L1 Toolstamp",
+    "layer_2_mastering_code": "L2 Mastering Ring",
+    "layer_2_mastering_sid": "L2 Mastering SID",
+    "layer_2_toolstamps": "L2 Toolstamp",
+    "layer_3_mastering_code": "L3 Mastering Ring",
+    "layer_3_mastering_sid": "L3 Mastering SID",
+    "layer_3_toolstamps": "L3 Toolstamp",
+    "label_side_mastering_code": "LS Mastering Ring",
+    "label_side_mastering_sid": "LS Mastering SID",
+    "label_side_toolstamps": "LS Toolstamp",
+    "label_side_mould_sids": "LS Mould SID",
+    "label_side_additional_moulds": "LS Additional Mould",
+    "write_offset": "\u002B12",
+    "sample_start": "\u002B357"
+  },
+  "dump_metadata": {
+    "comments": "Comment data line 1\r\nComment data line 2",
+    "contents": "Special contents 1\r\nSpecial contents 2",
+    "protection": "List of protections",
+    "sector_ranges": "SSv1 Ranges",
+    "sbi": "SecuROM data",
+    "pvd": "PVD",
+    "header": "Header",
+    "bca": "BCA",
+    "pic": "PIC",
+    "pic_identifier": "XB4",
+    "dmi": "DMI",
+    "cuesheet": "Cuesheet",
+    "dat": "Datfile",
+    "extras": "Extras Datfile"
+  },
+  "submission_controls": {
+    "dump_log": "Redumper log",
+    "extra_upload_url": "Logs URL",
+    "review_comment": "Fine, I guess",
+    "submission_comment": "Ignore the 3500 errors please",
+    "submit_as": "SelfAutomaton"
+  },
+  "dumping_info": {
+    "frontend_version": "10.0.0",
+    "dumping_program": "Redumper b000",
+    "dumping_date": "2026-12-08 21:16:40",
+    "dumping_params": "disc --drive=C:\\",
+    "drive_manufacturer": "ATAPI",
+    "drive_model": "Optical Disc Drive",
+    "drive_firmware": "1.23",
+    "reported_disc_type": "CD-R",
+    "errors_c2": "0"
+  }
 }
