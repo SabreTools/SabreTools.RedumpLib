@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+#if NET5_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
+#endif
 using System.IO;
 using System.Text;
 #if NET20 || NET35 || NET40 || NET452
@@ -23,6 +26,9 @@ namespace SabreTools.RedumpLib.Tools
         /// <param name="outputDirectory">Output folder to use as the base path</param>
         /// <param name="filenameSuffix">Optional suffix to append to the filename</param>
         /// <returns>True on success, false on error</returns>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public static bool WriteToJson(this SubmissionInfo? info, string? outputDirectory, string? filenameSuffix)
         {
             // Check to see if the input is valid

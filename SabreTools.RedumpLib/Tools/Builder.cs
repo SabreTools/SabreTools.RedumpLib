@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+#if NET5_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
+#endif
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -23,6 +26,9 @@ namespace SabreTools.RedumpLib.Tools
         /// </summary>
         /// <param name="path">Path to the SubmissionInfo JSON</param>
         /// <returns>Filled SubmissionInfo on success, null on error</returns>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public static SubmissionInfo? CreateFromFile(string? path)
         {
             // If the path is invalid
@@ -58,6 +64,9 @@ namespace SabreTools.RedumpLib.Tools
         /// <param name="info">Existing SubmissionInfo object to fill</param>
         /// <param name="id">Redump disc ID to retrieve</param>
         /// <param name="includeAllData">True to include all pullable information, false to only include data that should not vary by disc</param>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public static async Task<bool> FillFromId(Client client, SubmissionInfo info, int id, bool includeAllData)
         {
             var endpoint = new Endpoints.Api

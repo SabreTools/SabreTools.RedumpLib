@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+#if NET5_0_OR_GREATER
+using System.Diagnostics.CodeAnalysis;
+#endif
 using System.IO;
 using System.Net;
 #if NETCOREAPP
@@ -145,6 +148,9 @@ namespace SabreTools.RedumpLib.Web
         /// Export cookies to JSON format
         /// </summary>
         /// <returns>Cookies in JSON format on success, null on error</returns>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public string? ExportCookies()
         {
             try
@@ -168,6 +174,9 @@ namespace SabreTools.RedumpLib.Web
         /// </summary>
         /// <param name="file">File path to save cookies to</param>
         /// <returns>True if the file could be saved, false otherwise</returns>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public bool SaveCookies(string file)
         {
             try
@@ -197,6 +206,9 @@ namespace SabreTools.RedumpLib.Web
         /// Import cookies from JSON format
         /// </summary>
         /// <returns>True if the JSON could be loaded, false otherwise</returns>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public bool ImportCookies(string json)
         {
             try
@@ -229,6 +241,9 @@ namespace SabreTools.RedumpLib.Web
         /// </summary>
         /// <param name="file">File path to load cookies from</param>
         /// <returns>True if the file could be loaded, false otherwise</returns>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public bool LoadCookies(string file)
         {
             try
@@ -743,6 +758,9 @@ namespace SabreTools.RedumpLib.Web
         /// </summary>
         /// <param name="endpoint">API discs endpoint to process</param>
         /// <returns>List of IDs from the endpoint, empty on none, null on error</returns>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public async Task<List<int>?> CheckSingleDiscsApiEndpoint(Endpoints.Api endpoint)
         {
             // Ensure that the endpoint is for discs
@@ -787,6 +805,9 @@ namespace SabreTools.RedumpLib.Web
         /// <param name="endpoint">API discs endpoint to process</param>
         /// <param name="discSubpaths">Set of subpaths to download if available, null for all</param>
         /// <returns>List of IDs from the endpoint, empty on none, null on error</returns>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public async Task<List<int>?> CheckSingleDiscsApiEndpoint(
             string? outDir,
             Endpoints.Api endpoint,
@@ -1341,6 +1362,9 @@ namespace SabreTools.RedumpLib.Web
         /// <param name="endpoint">Disc endpoint to process</param>
         /// <returns>String containing the page contents if successful, null on error</returns>
         /// <remarks>This only includes the site page itself</remarks>
+#if NET5_0_OR_GREATER
+        [RequiresUnreferencedCode("JSON serialization needs to be analyzed")]
+#endif
         public async Task<DiscResponse?> DownloadSingleDiscApiEndpoint(Endpoints.Api endpoint)
         {
             // Ensure that the endpoint is for discs
