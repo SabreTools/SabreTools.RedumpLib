@@ -165,7 +165,7 @@ namespace SabreTools.RedumpLib.Data
         /// Get the Redump longnames for each known category
         /// </summary>
         public static string? LongName(this DiscCategory? discCategory)
-            => AttributeHelper<DiscCategory?>.GetHumanReadableAttribute(discCategory)?.LongName;
+            => discCategory is null ? null : AttributeHelper<DiscCategory>.GetHumanReadableAttribute(discCategory.Value)?.LongName;
 
         /// <summary>
         /// Get the Category enum value for a given string
@@ -209,7 +209,7 @@ namespace SabreTools.RedumpLib.Data
         /// Get the Redump longnames for each known tag
         /// </summary>
         public static string? LongName(this DiscTag? discTag)
-            => AttributeHelper<DiscTag?>.GetHumanReadableAttribute(discTag)?.LongName;
+            => discTag is null ? null : AttributeHelper<DiscTag>.GetHumanReadableAttribute(discTag.Value)?.LongName;
 
         /// <summary>
         /// Get the DiscTag enum value for a given string
@@ -257,7 +257,7 @@ namespace SabreTools.RedumpLib.Data
         /// <param name="dumpStatus"></param>
         /// <returns></returns>
         public static string? LongName(this DumpStatus? dumpStatus)
-            => AttributeHelper<DumpStatus?>.GetHumanReadableAttribute(dumpStatus)?.LongName;
+            => dumpStatus is null ? null : AttributeHelper<DumpStatus>.GetHumanReadableAttribute(dumpStatus.Value)?.LongName;
 
         /// <summary>
         /// Get the URL path part for a DumpStatus
@@ -273,7 +273,7 @@ namespace SabreTools.RedumpLib.Data
         /// <param name="dumpStatus"></param>
         /// <returns></returns>
         public static string? ShortName(this DumpStatus? dumpStatus)
-            => AttributeHelper<DumpStatus?>.GetHumanReadableAttribute(dumpStatus)?.ShortName;
+            => dumpStatus is null ? null : AttributeHelper<DumpStatus>.GetHumanReadableAttribute(dumpStatus.Value)?.ShortName;
 
         /// <summary>
         /// Get the Region enum value for a given string
@@ -366,7 +366,7 @@ namespace SabreTools.RedumpLib.Data
         /// <param name="mediaType"></param>
         /// <returns></returns>
         public static string? LongName(this MediaType? mediaType)
-            => AttributeHelper<MediaType?>.GetHumanReadableAttribute(mediaType)?.LongName;
+            => mediaType is null ? null : AttributeHelper<MediaType>.GetHumanReadableAttribute(mediaType.Value)?.LongName;
 
         /// <summary>
         /// Get the Redump shortnames for each known media type
@@ -382,7 +382,7 @@ namespace SabreTools.RedumpLib.Data
         /// <param name="mediaType"></param>
         /// <returns></returns>
         public static string? ShortName(this MediaType? mediaType)
-            => AttributeHelper<MediaType?>.GetHumanReadableAttribute(mediaType)?.ShortName;
+            => mediaType is null ? null : AttributeHelper<MediaType>.GetHumanReadableAttribute(mediaType.Value)?.ShortName;
 
         /// <summary>
         /// Get the MediaType enum value for a given string
@@ -703,7 +703,7 @@ namespace SabreTools.RedumpLib.Data
         /// <param name="sortCategory"></param>
         /// <returns></returns>
         public static string? LongName(this SortCategory? sortCategory)
-            => AttributeHelper<SortCategory?>.GetHumanReadableAttribute(sortCategory)?.LongName;
+            => sortCategory is null ? null : AttributeHelper<SortCategory>.GetHumanReadableAttribute(sortCategory.Value)?.LongName;
 
         /// <summary>
         /// Get the URL path part for a SortCategory
@@ -719,7 +719,7 @@ namespace SabreTools.RedumpLib.Data
         /// <param name="sortCategory"></param>
         /// <returns></returns>
         public static string? ShortName(this SortCategory? sortCategory)
-            => AttributeHelper<SortCategory?>.GetHumanReadableAttribute(sortCategory)?.ShortName;
+            => sortCategory is null ? null : AttributeHelper<SortCategory>.GetHumanReadableAttribute(sortCategory.Value)?.ShortName;
 
         /// <summary>
         /// Get the Region enum value for a given string
@@ -773,7 +773,7 @@ namespace SabreTools.RedumpLib.Data
         /// <param name="sortDirection"></param>
         /// <returns></returns>
         public static string? LongName(this SortDirection? sortDirection)
-            => AttributeHelper<SortDirection?>.GetHumanReadableAttribute(sortDirection)?.LongName;
+            => sortDirection is null ? null : AttributeHelper<SortDirection>.GetHumanReadableAttribute(sortDirection.Value)?.LongName;
 
         /// <summary>
         /// Get the URL path part for a SortDirection
@@ -789,7 +789,7 @@ namespace SabreTools.RedumpLib.Data
         /// <param name="sortDirection"></param>
         /// <returns></returns>
         public static string? ShortName(this SortDirection? sortDirection)
-            => AttributeHelper<SortDirection?>.GetHumanReadableAttribute(sortDirection)?.ShortName;
+            => sortDirection is null ? null : AttributeHelper<SortDirection>.GetHumanReadableAttribute(sortDirection.Value)?.ShortName;
 
         /// <summary>
         /// Get the Region enum value for a given string
@@ -832,34 +832,34 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Get the human readable name for a SubmissionType
         /// </summary>
-        /// <param name="sortDirection"></param>
+        /// <param name="submissionType"></param>
         /// <returns></returns>
-        public static string? LongName(this SubmissionType sortDirection)
-            => AttributeHelper<SubmissionType>.GetHumanReadableAttribute(sortDirection)?.LongName;
+        public static string? LongName(this SubmissionType submissionType)
+            => AttributeHelper<SubmissionType>.GetHumanReadableAttribute(submissionType)?.LongName;
 
         /// <summary>
         /// Get the human readable name for a SubmissionType
         /// </summary>
-        /// <param name="sortDirection"></param>
+        /// <param name="submissionType"></param>
         /// <returns></returns>
-        public static string? LongName(this SubmissionType? sortDirection)
-            => AttributeHelper<SubmissionType?>.GetHumanReadableAttribute(sortDirection)?.LongName;
+        public static string? LongName(this SubmissionType? submissionType)
+            => submissionType is null ? null : AttributeHelper<SubmissionType>.GetHumanReadableAttribute(submissionType.Value)?.LongName;
 
         /// <summary>
         /// Get the URL path part for a SubmissionType
         /// </summary>
-        /// <param name="sortDirection"></param>
+        /// <param name="submissionType"></param>
         /// <returns></returns>
-        public static string? ShortName(this SubmissionType sortDirection)
-            => AttributeHelper<SubmissionType>.GetHumanReadableAttribute(sortDirection)?.ShortName;
+        public static string? ShortName(this SubmissionType submissionType)
+            => AttributeHelper<SubmissionType>.GetHumanReadableAttribute(submissionType)?.ShortName;
 
         /// <summary>
         /// Get the URL path part for a SubmissionType
         /// </summary>
-        /// <param name="sortDirection"></param>
+        /// <param name="submissionType"></param>
         /// <returns></returns>
-        public static string? ShortName(this SubmissionType? sortDirection)
-            => AttributeHelper<SubmissionType?>.GetHumanReadableAttribute(sortDirection)?.ShortName;
+        public static string? ShortName(this SubmissionType? submissionType)
+            => submissionType is null ? null : AttributeHelper<SubmissionType>.GetHumanReadableAttribute(submissionType.Value)?.ShortName;
 
         /// <summary>
         /// Get the Region enum value for a given string
@@ -902,10 +902,10 @@ namespace SabreTools.RedumpLib.Data
         /// <summary>
         /// Get the string representation of the system category
         /// </summary>
-        /// <param name="category"></param>
+        /// <param name="systemCategory"></param>
         /// <returns></returns>
-        public static string? LongName(this SystemCategory? category)
-            => AttributeHelper<SystemCategory?>.GetHumanReadableAttribute(category)?.LongName;
+        public static string? LongName(this SystemCategory? systemCategory)
+            => systemCategory is null ? null : AttributeHelper<SystemCategory>.GetHumanReadableAttribute(systemCategory.Value)?.LongName;
 
         #endregion
 

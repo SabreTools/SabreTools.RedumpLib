@@ -5,16 +5,23 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace SabreTools.RedumpLib.Attributes
 {
+#if NET5_0_OR_GREATER
+    internal static class AttributeHelper<
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors
+                | DynamicallyAccessedMemberTypes.PublicMethods
+                | DynamicallyAccessedMemberTypes.PublicFields
+                | DynamicallyAccessedMemberTypes.PublicNestedTypes
+                | DynamicallyAccessedMemberTypes.PublicProperties
+                | DynamicallyAccessedMemberTypes.PublicEvents)] T>
+#else
     internal static class AttributeHelper<T>
+#endif
     {
         /// <summary>
         /// Get the HumanReadableAttribute from a supported value
         /// </summary>
         /// <param name="value">Value to use</param>
         /// <returns>HumanReadableAttribute attached to the value</returns>
-#if NET5_0_OR_GREATER
-        [UnconditionalSuppressMessage("TrimAnalysis", "IL2090", Justification = "Guaranteed to only be used with types in this library")]
-#endif
         public static HumanReadableAttribute? GetHumanReadableAttribute(T value)
         {
             // Null value in, null value out
