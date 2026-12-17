@@ -60,6 +60,13 @@ namespace SabreTools.RedumpLib.Data.Sections
         public string? ForeignTitle { get; set; }
 
 #if NET20 || NET35 || NET40 || NET452
+        [JsonProperty(PropertyName = "title_alternative", NullValueHandling = NullValueHandling.Ignore)]
+#else
+        [JsonPropertyName("title_alternative"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+#endif
+        public string? AlternativeTitle { get; set; }
+
+#if NET20 || NET35 || NET40 || NET452
         [JsonProperty(PropertyName = "disc_number", NullValueHandling = NullValueHandling.Ignore)]
 #else
         [JsonPropertyName("disc_number"), JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -99,6 +106,7 @@ namespace SabreTools.RedumpLib.Data.Sections
                 Tags = this.Tags?.Clone() as DiscTag[],
                 Title = this.Title,
                 ForeignTitle = this.ForeignTitle,
+                AlternativeTitle = this.AlternativeTitle,
                 DiscNumber = this.DiscNumber,
                 DiscTitle = this.DiscTitle,
                 ForeignDiscTitle = this.ForeignDiscTitle,

@@ -126,6 +126,8 @@ namespace RedumpTool
             Console.WriteLine("        --system - Filter by system");
             Console.WriteLine("        --title - Add title to filter");
             Console.WriteLine("        --title-mode - Add title matching mode to filter [any, all]");
+            Console.WriteLine("        --title-alternative - Add alternative title to filter");
+            Console.WriteLine("        --title-alternative-mode - Add alternative title matching mode to filter [any, all]");
             Console.WriteLine("        --title-foreign - Add foreign title to filter");
             Console.WriteLine("        --title-foreign-mode - Add foreign title matching mode to filter [any, all]");
             Console.WriteLine("        --toolstamp - Add toolstamp to filter");

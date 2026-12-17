@@ -35,6 +35,7 @@ namespace SabreTools.RedumpLib.Test.Data
                     Category = DiscCategory.Games,
                     Title = "Game Title",
                     ForeignTitle = "Foreign Game Title",
+                    AlternativeTitle = "Alternative Game Title",
                     DiscNumber = "1",
                     DiscTitle = "Install Disc",
                     ForeignDiscTitle = "Foreign Install Disc",

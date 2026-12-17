@@ -80,6 +80,7 @@ namespace SabreTools.RedumpLib.Data
         public static readonly SiteCode AdditionalBCAData = new("<b>Additional BCA Data</b>:",
             isCommentCode: true);
 
+        [Obsolete("Use DiscIdentitySection.AlternativeTitle instead")]
         public static readonly SiteCode AlternativeTitle = new("<b>Alternative Title</b>:",
             code: "[T:ALT]",
             isCommentCode: true);
@@ -365,7 +366,9 @@ namespace SabreTools.RedumpLib.Data
             AccoladeID,
             ActivisionID,
             AdditionalBCAData,
+#pragma warning disable CS0618 // Type or member is obsolete
             AlternativeTitle,
+#pragma warning restore CS0618 // Type or member is obsolete
             AlternativeForeignTitle,
             Applications,
 

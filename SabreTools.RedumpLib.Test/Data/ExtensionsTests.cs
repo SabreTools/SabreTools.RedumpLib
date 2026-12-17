@@ -2065,7 +2065,9 @@ namespace SabreTools.RedumpLib.Test.Data
         [
             // Identifying Info
             SiteCode.AdditionalBCAData,
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.AlternativeTitle,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.AlternativeForeignTitle,
             SiteCode.BBFCRegistrationNumber,
 #pragma warning disable CS0618 // Type or member is obsolete

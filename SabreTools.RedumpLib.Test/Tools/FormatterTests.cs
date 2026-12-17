@@ -31,6 +31,7 @@ namespace SabreTools.RedumpLib.Test.Tools
                     Category = DiscCategory.Games,
                     Title = "Game Title",
                     ForeignTitle = "Foreign Game Title",
+                    AlternativeTitle = "Alternative Game Title",
                     DiscNumber = "1",
                     DiscTitle = "Install Disc",
                     ForeignDiscTitle = "Foreign Install Disc",
@@ -152,7 +153,7 @@ namespace SabreTools.RedumpLib.Test.Tools
         [Fact]
         public void FormatOutputData_DiscIdentitySection_Formatted()
         {
-            string expected = "Disc Identity:\n\tSystem: Sony PlayStation 5\n\tMedia Type: BD-ROM-128\n\tCategory: Games\n\tTitle: XXXXXX\n\tForeign Title: XXXXXX\n\tDisc Number: XXXXXX\n\tDisc Title: XXXXXX\n\tForeign Disc Title: XXXXXX\n\tFilename Suffix: XXXXXX\n\tFully Matching IDs: 1, 2, 3\n\tPartially Matching IDs: 4, 5, 6\n";
+            string expected = "Disc Identity:\n\tSystem: Sony PlayStation 5\n\tMedia Type: BD-ROM-128\n\tCategory: Games\n\tTitle: XXXXXX\n\tForeign Title: XXXXXX\n\tAlternative Title: XXXXXX\n\tDisc Number: XXXXXX\n\tDisc Title: XXXXXX\n\tForeign Disc Title: XXXXXX\n\tFilename Suffix: XXXXXX\n\tFully Matching IDs: 1, 2, 3\n\tPartially Matching IDs: 4, 5, 6\n";
 
             var builder = new StringBuilder();
             DiscIdentitySection? section = new()
@@ -162,6 +163,7 @@ namespace SabreTools.RedumpLib.Test.Tools
                 Category = DiscCategory.Games,
                 Title = "XXXXXX",
                 ForeignTitle = "XXXXXX",
+                AlternativeTitle = "XXXXXX",
                 DiscNumber = "XXXXXX",
                 DiscTitle = "XXXXXX",
                 ForeignDiscTitle = "XXXXXX",
@@ -635,7 +637,9 @@ namespace SabreTools.RedumpLib.Test.Tools
         [Fact]
         public void FormatSiteTag_NoValue_Empty()
         {
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode code = SiteCode.AlternativeTitle;
+#pragma warning restore CS0618 // Type or member is obsolete
             string value = string.Empty;
 
             string actual = Formatter.FormatSiteTag(code, value);
@@ -646,7 +650,9 @@ namespace SabreTools.RedumpLib.Test.Tools
         public void FormatSiteTag_Standard_Formatted()
         {
             string expected = "[T:ALT] XXXXXX";
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode code = SiteCode.AlternativeTitle;
+#pragma warning restore CS0618 // Type or member is obsolete
             string value = "XXXXXX";
 
             string actual = Formatter.FormatSiteTag(code, value);
@@ -1097,10 +1103,12 @@ namespace SabreTools.RedumpLib.Test.Tools
         [Fact]
         public void OrderContentTags_NoMatch_Empty()
         {
+#pragma warning disable CS0618 // Type or member is obsolete
             var tags = new Dictionary<SiteCode, string>
             {
                 { SiteCode.AlternativeTitle, "XXXXXX" },
             };
+#pragma warning restore CS0618 // Type or member is obsolete
             var actual = Formatter.OrderContentTags(tags);
             Assert.Empty(actual);
         }

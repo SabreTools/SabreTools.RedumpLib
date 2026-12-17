@@ -121,6 +121,10 @@ namespace SabreTools.RedumpLib.Tools
             if (discResponse.TitleForeign is not null)
                 info.DiscIdentity.ForeignTitle = discResponse.TitleForeign;
 
+            // Alternative Title
+            if (discResponse.TitleAlternative is not null)
+                info.DiscIdentity.AlternativeTitle = discResponse.TitleAlternative;
+
             // Disc Number/Letter
             if (discResponse.DiscNumber is not null)
                 info.DiscIdentity.DiscNumber = discResponse.DiscNumber;
@@ -587,6 +591,7 @@ namespace SabreTools.RedumpLib.Tools
             if (seed.DiscIdentity.Category is not null) info.DiscIdentity.Category = seed.DiscIdentity.Category;
             if (!string.IsNullOrEmpty(seed.DiscIdentity.Title)) info.DiscIdentity.Title = seed.DiscIdentity.Title;
             if (!string.IsNullOrEmpty(seed.DiscIdentity.ForeignTitle)) info.DiscIdentity.ForeignTitle = seed.DiscIdentity.ForeignTitle;
+            if (!string.IsNullOrEmpty(seed.DiscIdentity.AlternativeTitle)) info.DiscIdentity.AlternativeTitle = seed.DiscIdentity.AlternativeTitle;
             if (!string.IsNullOrEmpty(seed.DiscIdentity.DiscNumber)) info.DiscIdentity.DiscNumber = seed.DiscIdentity.DiscNumber;
             if (!string.IsNullOrEmpty(seed.DiscIdentity.DiscTitle)) info.DiscIdentity.DiscTitle = seed.DiscIdentity.DiscTitle;
             if (!string.IsNullOrEmpty(seed.DiscIdentity.ForeignDiscTitle)) info.DiscIdentity.ForeignDiscTitle = seed.DiscIdentity.ForeignDiscTitle;

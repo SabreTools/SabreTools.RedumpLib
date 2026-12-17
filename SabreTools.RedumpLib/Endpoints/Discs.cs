@@ -59,6 +59,13 @@ namespace SabreTools.RedumpLib.Endpoints
         [JsonPropertyName("title_foreign_mode")]
         public string? TitleForeignMode { get; set; }
 
+        [JsonPropertyName("title_alternative")]
+        public string? TitleAlternative { get; set; }
+
+        // TODO: Limit this to a set of a values?
+        [JsonPropertyName("title_alternative_mode")]
+        public string? TitleAlternativeMode { get; set; }
+
         [JsonPropertyName("disc_number")]
         public string? DiscNumber { get; set; }
 
@@ -284,6 +291,12 @@ namespace SabreTools.RedumpLib.Endpoints
                 sb.Append($"title_foreign={TitleForeign}&");
             if (TitleForeignMode is not null)
                 sb.Append($"title_foreign_mode={TitleForeignMode}&");
+
+            // Alternative Title
+            if (TitleAlternative is not null)
+                sb.Append($"title_alternative={TitleAlternative}&");
+            if (TitleAlternativeMode is not null)
+                sb.Append($"title_alternative_mode={TitleAlternativeMode}&");
 
             // Disc Number
             if (DiscNumber is not null)

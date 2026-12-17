@@ -15,7 +15,9 @@ namespace SabreTools.RedumpLib.Tools
         internal static readonly SiteCode[] OrderedCommentCodes =
         [
             // Identifying Info
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.AlternativeTitle,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.AlternativeForeignTitle,
 #pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.EditionNonLatin,
@@ -268,6 +270,7 @@ namespace SabreTools.RedumpLib.Tools
                 section.Tags is null || section.Tags.Length == 0 ? [] : Array.ConvertAll(section.Tags, r => r.LongName()), 1);
             AddIfExists(output, Template.TitleField, section.Title, 1);
             AddIfExists(output, Template.ForeignTitleField, section.ForeignTitle, 1);
+            AddIfExists(output, Template.AlternativeTitleField, section.AlternativeTitle, 1);
             AddIfExists(output, Template.DiscNumberField, section.DiscNumber, 1);
             AddIfExists(output, Template.DiscTitleField, section.DiscTitle, 1);
             AddIfExists(output, Template.ForeignDiscTitleField, section.ForeignDiscTitle, 1);

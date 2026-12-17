@@ -180,6 +180,12 @@ namespace RedumpTool.Features
         private const string _titleModeName = "title-mode";
         internal readonly StringInput TitleModeInput = new(_titleModeName, ["--title-mode"], "Add title matching mode to filter [any, all]");
 
+        private const string _titleAlternativeName = "title-alternative";
+        internal readonly StringInput TitleAlternativeInput = new(_titleAlternativeName, ["--title-alternative"], "Add alternative title to filter");
+
+        private const string _titleAlternativeModeName = "title-alternative-mode";
+        internal readonly StringInput TitleAlternativeModeInput = new(_titleAlternativeModeName, ["--title-alternative-mode"], "Add alternative title matching mode to filter [any, all]");
+
         private const string _titleForeignName = "title-foreign";
         internal readonly StringInput TitleForeignInput = new(_titleForeignName, ["--title-foreign"], "Add foreign title to filter");
 
@@ -282,6 +288,8 @@ namespace RedumpTool.Features
             Add(TagModeInput);
             Add(TitleInput);
             Add(TitleModeInput);
+            Add(TitleAlternativeInput);
+            Add(TitleAlternativeModeInput);
             Add(TitleForeignInput);
             Add(TitleForeignModeInput);
             Add(ToolstampInput);
@@ -369,6 +377,8 @@ namespace RedumpTool.Features
             string? tagMode = TagModeInput.Value;
             string? title = TitleInput.Value;
             string? titleMode = TitleModeInput.Value;
+            string? titleAlternative = TitleAlternativeInput.Value;
+            string? titleAlternativeMode = TitleAlternativeModeInput.Value;
             string? titleForeign = TitleForeignInput.Value;
             string? titleForeignMode = TitleForeignModeInput.Value;
             string? toolstamp = ToolstampInput.Value;
@@ -471,6 +481,8 @@ namespace RedumpTool.Features
                     tags,
                     title,
                     titleMode,
+                    titleAlternative,
+                    titleAlternativeMode,
                     titleForeign,
                     titleForeignMode,
                     toolstamp,
@@ -536,6 +548,8 @@ namespace RedumpTool.Features
                     tags,
                     title,
                     titleMode,
+                    titleAlternative,
+                    titleAlternativeMode,
                     titleForeign,
                     titleForeignMode,
                     toolstamp,

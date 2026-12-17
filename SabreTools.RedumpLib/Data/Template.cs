@@ -20,6 +20,7 @@
         public const string TagsField = "Tags";
         public const string TitleField = "Title";
         public const string ForeignTitleField = "Foreign Title";
+        public const string AlternativeTitleField = "Alternative Title";
         public const string DiscNumberField = "Disc Number";
         public const string DiscTitleField = "Disc Title";
         public const string ForeignDiscTitleField = "Foreign Disc Title";

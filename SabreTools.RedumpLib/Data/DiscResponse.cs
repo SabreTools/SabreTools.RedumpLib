@@ -37,6 +37,9 @@ namespace SabreTools.RedumpLib.Data
         [JsonPropertyName("title_foreign")]
         public string? TitleForeign { get; set; }
 
+        [JsonPropertyName("title_alternative")]
+        public string? TitleAlternative { get; set; }
+
         [JsonPropertyName("disc_title")]
         public string? DiscTitle { get; set; }
 

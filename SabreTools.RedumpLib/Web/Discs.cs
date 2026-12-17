@@ -64,6 +64,8 @@ namespace SabreTools.RedumpLib.Web
         /// <param name="tagMode">Add disc tags mode to filter, null to omit</param>
         /// <param name="title">Add title to filter, null to omit</param>
         /// <param name="titleMode">Set title handling, null to omit</param>
+        /// <param name="titleAlternative">Add alternative title to filter, null to omit</param>
+        /// <param name="titleAlternativeMode">Set alternative title handling, null to omit</param>
         /// <param name="titleForeign">Add foreign title to filter, null to omit</param>
         /// <param name="titleForeignMode">Set foreign title handling, null to omit</param>
         /// <param name="toolstamp">Add toolstamp to filter, null to omit</param>
@@ -130,6 +132,8 @@ namespace SabreTools.RedumpLib.Web
             DiscTag[]? tags = null,
             string? title = null,
             string? titleMode = null,
+            string? titleAlternative = null,
+            string? titleAlternativeMode = null,
             string? titleForeign = null,
             string? titleForeignMode = null,
             string? toolstamp = null,
@@ -169,6 +173,8 @@ namespace SabreTools.RedumpLib.Web
                     TitleMode = titleMode,
                     TitleForeign = titleForeign,
                     TitleForeignMode = titleForeignMode,
+                    TitleAlternative = titleAlternative,
+                    TitleAlternativeMode = titleAlternativeMode,
                     DiscNumber = discNumber,
                     DiscTitle = discTitle,
                     DiscTitleMode = discTitleMode,
@@ -345,6 +351,8 @@ namespace SabreTools.RedumpLib.Web
         /// <param name="tagMode">Add disc tags mode to filter, null to omit</param>
         /// <param name="title">Add title to filter, null to omit</param>
         /// <param name="titleMode">Set title handling, null to omit</param>
+        /// <param name="titleAlternative">Add alternative title to filter, null to omit</param>
+        /// <param name="titleAlternativeMode">Set alternative title handling, null to omit</param>
         /// <param name="titleForeign">Add foreign title to filter, null to omit</param>
         /// <param name="titleForeignMode">Set foreign title handling, null to omit</param>
         /// <param name="toolstamp">Add toolstamp to filter, null to omit</param>
@@ -409,6 +417,8 @@ namespace SabreTools.RedumpLib.Web
             DiscTag[]? tags = null,
             string? title = null,
             string? titleMode = null,
+            string? titleAlternative = null,
+            string? titleAlternativeMode = null,
             string? titleForeign = null,
             string? titleForeignMode = null,
             string? toolstamp = null,
@@ -447,6 +457,8 @@ namespace SabreTools.RedumpLib.Web
                     TitleMode = titleMode,
                     TitleForeign = titleForeign,
                     TitleForeignMode = titleForeignMode,
+                    TitleAlternative = titleAlternative,
+                    TitleAlternativeMode = titleAlternativeMode,
                     DiscNumber = discNumber,
                     DiscTitle = discTitle,
                     DiscTitleMode = discTitleMode,
