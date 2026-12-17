@@ -461,7 +461,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public static TheoryData<MediaType?, bool> GenerateMediaTypeMappingTestData()
         {
             var testData = new TheoryData<MediaType?, bool>() { { null, true } };
-            foreach (MediaType? discType in Enum.GetValues<MediaType>().Cast<MediaType?>())
+            foreach (MediaType discType in Enum.GetValues<MediaType>())
             {
                 if (discType == MediaType.NONE)
                     testData.Add(discType, true);
@@ -548,7 +548,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public static TheoryData<DiscCategory?, bool> GenerateDiscCategoryTestData()
         {
             var testData = new TheoryData<DiscCategory?, bool>() { { null, true } };
-            foreach (DiscCategory? discCategory in Enum.GetValues<DiscCategory>().Cast<DiscCategory?>())
+            foreach (DiscCategory discCategory in Enum.GetValues<DiscCategory>())
             {
                 testData.Add(discCategory, false);
             }
@@ -600,11 +600,11 @@ namespace SabreTools.RedumpLib.Test.Data
         [Fact]
         public void DumpStatus_ShortName_NoDuplicates()
         {
-            var fullDumpStatuses = Enum.GetValues<DumpStatus>().Cast<DumpStatus>().ToList();
+            var fullDumpStatuses = Enum.GetValues<DumpStatus>();
             var filteredDumpStatuses = new Dictionary<string, DumpStatus?>();
 
             int totalCount = 0;
-            foreach (DumpStatus? dumpStatus in fullDumpStatuses)
+            foreach (DumpStatus dumpStatus in fullDumpStatuses)
             {
                 var code = dumpStatus.ShortName();
                 if (string.IsNullOrEmpty(code))
@@ -659,7 +659,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public static TheoryData<DumpStatus?, bool> GenerateDumpStatusTestData()
         {
             var testData = new TheoryData<DumpStatus?, bool>() { { null, true } };
-            foreach (DumpStatus? dumpStatus in Enum.GetValues<DumpStatus>().Cast<DumpStatus?>())
+            foreach (DumpStatus dumpStatus in Enum.GetValues<DumpStatus>())
             {
                 testData.Add(dumpStatus, false);
             }
@@ -873,7 +873,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public static TheoryData<MediaType?, bool> GenerateMediaTypeTestData()
         {
             var testData = new TheoryData<MediaType?, bool>() { { null, true } };
-            foreach (MediaType? discType in Enum.GetValues<MediaType>().Cast<MediaType?>())
+            foreach (MediaType discType in Enum.GetValues<MediaType>())
             {
                 if (discType == MediaType.NONE)
                     testData.Add(discType, true);
@@ -2336,11 +2336,11 @@ namespace SabreTools.RedumpLib.Test.Data
         [Fact]
         public void SortCategory_ShortName_NoDuplicates()
         {
-            var fullSortCategorys = Enum.GetValues<SortCategory>().Cast<SortCategory>().ToList();
+            var fullSortCategorys = Enum.GetValues<SortCategory>();
             var filteredSortCategorys = new Dictionary<string, SortCategory?>();
 
             int totalCount = 0;
-            foreach (SortCategory? sortCategory in fullSortCategorys)
+            foreach (SortCategory sortCategory in fullSortCategorys)
             {
                 var code = sortCategory.ShortName();
                 if (string.IsNullOrEmpty(code))
@@ -2391,7 +2391,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public static TheoryData<SortCategory?, bool> GenerateSortCategoryTestData()
         {
             var testData = new TheoryData<SortCategory?, bool>() { { null, true } };
-            foreach (SortCategory? sortCategory in Enum.GetValues<SortCategory>().Cast<SortCategory?>())
+            foreach (SortCategory sortCategory in Enum.GetValues<SortCategory>())
             {
                 testData.Add(sortCategory, false);
             }
@@ -2443,11 +2443,11 @@ namespace SabreTools.RedumpLib.Test.Data
         [Fact]
         public void SortDirection_ShortName_NoDuplicates()
         {
-            var fullSortDirections = Enum.GetValues<SortDirection>().Cast<SortDirection>().ToList();
+            var fullSortDirections = Enum.GetValues<SortDirection>();
             var filteredSortDirections = new Dictionary<string, SortDirection?>();
 
             int totalCount = 0;
-            foreach (SortDirection? sortDirection in fullSortDirections)
+            foreach (SortDirection sortDirection in fullSortDirections)
             {
                 var code = sortDirection.ShortName();
                 if (string.IsNullOrEmpty(code))
@@ -2498,7 +2498,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public static TheoryData<SortDirection?, bool> GenerateSortDirectionTestData()
         {
             var testData = new TheoryData<SortDirection?, bool>() { { null, true } };
-            foreach (SortDirection? sortDirection in Enum.GetValues<SortDirection>().Cast<SortDirection?>())
+            foreach (SortDirection sortDirection in Enum.GetValues<SortDirection>())
             {
                 testData.Add(sortDirection, false);
             }
@@ -2550,11 +2550,11 @@ namespace SabreTools.RedumpLib.Test.Data
         [Fact]
         public void SubmissionType_ShortName_NoDuplicates()
         {
-            var fullSubmissionTypes = Enum.GetValues<SubmissionType>().Cast<SubmissionType>().ToList();
+            var fullSubmissionTypes = Enum.GetValues<SubmissionType>();
             var filteredSubmissionTypes = new Dictionary<string, SubmissionType?>();
 
             int totalCount = 0;
-            foreach (SubmissionType? sortDirection in fullSubmissionTypes)
+            foreach (SubmissionType sortDirection in fullSubmissionTypes)
             {
                 var code = sortDirection.ShortName();
                 if (string.IsNullOrEmpty(code))
@@ -2605,7 +2605,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public static TheoryData<SubmissionType?, bool> GenerateSubmissionTypeTestData()
         {
             var testData = new TheoryData<SubmissionType?, bool>() { { null, true } };
-            foreach (SubmissionType? sortDirection in Enum.GetValues<SubmissionType>().Cast<SubmissionType?>())
+            foreach (SubmissionType sortDirection in Enum.GetValues<SubmissionType>())
             {
                 testData.Add(sortDirection, false);
             }
@@ -2641,7 +2641,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public static TheoryData<SystemCategory?, bool> GenerateSystemCategoryTestData()
         {
             var testData = new TheoryData<SystemCategory?, bool>() { { null, true } };
-            foreach (SystemCategory? systemCategory in Enum.GetValues<SystemCategory>().Cast<SystemCategory?>())
+            foreach (SystemCategory systemCategory in Enum.GetValues<SystemCategory>())
             {
                 if (systemCategory == SystemCategory.NONE)
                     testData.Add(systemCategory, true);
@@ -2707,7 +2707,7 @@ namespace SabreTools.RedumpLib.Test.Data
         public static TheoryData<YesNo?, bool> GenerateYesNoTestData()
         {
             var testData = new TheoryData<YesNo?, bool>() { { null, false } };
-            foreach (YesNo? yesNo in Enum.GetValues<YesNo>().Cast<YesNo?>())
+            foreach (YesNo yesNo in Enum.GetValues<YesNo>())
             {
                 testData.Add(yesNo, false);
             }
