@@ -15,13 +15,7 @@ namespace SabreTools.RedumpLib.Tools
         internal static readonly SiteCode[] OrderedCommentCodes =
         [
             // Identifying Info
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.AlternativeTitle,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.AlternativeForeignTitle,
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.EditionNonLatin,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.InternalName,
             SiteCode.HighSierraVolumeDescriptor,
             SiteCode.Multisession,
@@ -46,9 +40,6 @@ namespace SabreTools.RedumpLib.Tools
             SiteCode.PEGIID,
             SiteCode.VETSFBID,
 
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.CompatibleOS,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.AdditionalBCAData,
 
             // Legacy Codes
@@ -90,11 +81,6 @@ namespace SabreTools.RedumpLib.Tools
             SiteCode.TaitoID,
             SiteCode.UbisoftID,
             SiteCode.ValveID,
-
-            // Standardized Comments
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.PCMacHybrid,
-#pragma warning restore CS0618 // Type or member is obsolete
         ];
 
         /// <summary>
@@ -117,9 +103,6 @@ namespace SabreTools.RedumpLib.Tools
             SiteCode.TechDemos,
 
             // Video
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.GameFootage,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.Videos,
 
             // Miscellaneous

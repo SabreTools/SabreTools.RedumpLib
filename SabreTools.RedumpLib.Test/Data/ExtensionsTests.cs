@@ -2051,12 +2051,7 @@ namespace SabreTools.RedumpLib.Test.Data
         /// <summary>
         /// SiteCode values that are considered Boolean
         /// </summary>
-        private static readonly SiteCode?[] _booleanSiteCodes =
-        [
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.PCMacHybrid,
-#pragma warning restore CS0618 // Type or member is obsolete
-        ];
+        private static readonly SiteCode?[] _booleanSiteCodes = [];
 
         /// <summary>
         /// SiteCode values that are considered Comment
@@ -2065,21 +2060,12 @@ namespace SabreTools.RedumpLib.Test.Data
         [
             // Identifying Info
             SiteCode.AdditionalBCAData,
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.AlternativeTitle,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.AlternativeForeignTitle,
             SiteCode.BBFCRegistrationNumber,
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.CompatibleOS,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.CoverID,
             SiteCode.DiscHologramID,
             SiteCode.DiscID,
             SiteCode.DNASDiscID,
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.EditionNonLatin,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.Filename,
             SiteCode.Genre,
             SiteCode.HighSierraVolumeDescriptor,
@@ -2087,9 +2073,6 @@ namespace SabreTools.RedumpLib.Test.Data
             SiteCode.ISBN,
             SiteCode.ISSN,
             SiteCode.Multisession,
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.PCMacHybrid,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.PEGIID,
             SiteCode.Protection,
             SiteCode.RingPerfectAudioOffset,
@@ -2144,9 +2127,6 @@ namespace SabreTools.RedumpLib.Test.Data
         [
             SiteCode.Applications,
             SiteCode.Extras,
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.GameFootage,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.Games,
             SiteCode.NetYarozeGames,
             SiteCode.Patches,
@@ -2168,9 +2148,6 @@ namespace SabreTools.RedumpLib.Test.Data
             SiteCode.Extras,
             SiteCode.Filename,
             SiteCode.Games,
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode.GameFootage,
-#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.HighSierraVolumeDescriptor,
             SiteCode.Multisession,
             SiteCode.NetYarozeGames,

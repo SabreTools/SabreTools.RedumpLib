@@ -637,9 +637,7 @@ namespace SabreTools.RedumpLib.Test.Tools
         [Fact]
         public void FormatSiteTag_NoValue_Empty()
         {
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode code = SiteCode.AlternativeTitle;
-#pragma warning restore CS0618 // Type or member is obsolete
+            SiteCode code = SiteCode.AlternativeForeignTitle;
             string value = string.Empty;
 
             string actual = Formatter.FormatSiteTag(code, value);
@@ -649,39 +647,37 @@ namespace SabreTools.RedumpLib.Test.Tools
         [Fact]
         public void FormatSiteTag_Standard_Formatted()
         {
-            string expected = "[T:ALT] XXXXXX";
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode code = SiteCode.AlternativeTitle;
-#pragma warning restore CS0618 // Type or member is obsolete
+            string expected = "[T:ALTF] XXXXXX";
+            SiteCode code = SiteCode.AlternativeForeignTitle;
             string value = "XXXXXX";
 
             string actual = Formatter.FormatSiteTag(code, value);
             Assert.Equal(expected, actual);
         }
 
-        [Fact]
+        [Fact(Skip = "There are no boolean site tags right now")]
         public void FormatSiteTag_BooleanTrue_Formatted()
         {
-            string expected = "PC/Mac Hybrid";
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode code = SiteCode.PCMacHybrid;
-#pragma warning restore CS0618 // Type or member is obsolete
-            string value = "True";
+            Assert.True(true);
 
-            string actual = Formatter.FormatSiteTag(code, value);
-            Assert.Equal(expected, actual);
+            // string expected = "PC/Mac Hybrid";
+            // SiteCode code = SiteCode.PCMacHybrid;
+            // string value = "True";
+
+            // string actual = Formatter.FormatSiteTag(code, value);
+            // Assert.Equal(expected, actual);
         }
 
-        [Fact]
+        [Fact(Skip = "There are no boolean site tags right now")]
         public void FormatSiteTag_BooleanFalse_Empty()
         {
-#pragma warning disable CS0618 // Type or member is obsolete
-            SiteCode code = SiteCode.PCMacHybrid;
-#pragma warning restore CS0618 // Type or member is obsolete
-            string value = "XXXXXX";
+            Assert.True(true);
 
-            string actual = Formatter.FormatSiteTag(code, value);
-            Assert.Empty(actual);
+            // SiteCode code = SiteCode.PCMacHybrid;
+            // string value = "XXXXXX";
+
+            // string actual = Formatter.FormatSiteTag(code, value);
+            // Assert.Empty(actual);
         }
 
         [Fact]
@@ -1103,12 +1099,10 @@ namespace SabreTools.RedumpLib.Test.Tools
         [Fact]
         public void OrderContentTags_NoMatch_Empty()
         {
-#pragma warning disable CS0618 // Type or member is obsolete
             var tags = new Dictionary<SiteCode, string>
             {
-                { SiteCode.AlternativeTitle, "XXXXXX" },
+                { SiteCode.AlternativeForeignTitle, "XXXXXX" },
             };
-#pragma warning restore CS0618 // Type or member is obsolete
             var actual = Formatter.OrderContentTags(tags);
             Assert.Empty(actual);
         }

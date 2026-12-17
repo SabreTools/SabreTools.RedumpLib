@@ -1,5 +1,3 @@
-using System;
-
 namespace SabreTools.RedumpLib.Data
 {
     /// <summary>
@@ -80,11 +78,6 @@ namespace SabreTools.RedumpLib.Data
         public static readonly SiteCode AdditionalBCAData = new("<b>Additional BCA Data</b>:",
             isCommentCode: true);
 
-        [Obsolete("Use DiscIdentitySection.AlternativeTitle instead")]
-        public static readonly SiteCode AlternativeTitle = new("<b>Alternative Title</b>:",
-            code: "[T:ALT]",
-            isCommentCode: true);
-
         public static readonly SiteCode AlternativeForeignTitle = new("<b>Alternative Foreign Title</b>:",
             code: "[T:ALTF]",
             isCommentCode: true);
@@ -108,10 +101,6 @@ namespace SabreTools.RedumpLib.Data
         public static readonly SiteCode CDProjektID = new("<b>CD Projekt ID</b>:",
             isCommentCode: true);
 
-        [Obsolete("This has been removed")]
-        public static readonly SiteCode CompatibleOS = new("<b>Compatible OS</b>:",
-            isCommentCode: true);
-
         public static readonly SiteCode CoverID = new("<b>Cover ID</b>:",
             isCommentCode: true);
 
@@ -129,10 +118,6 @@ namespace SabreTools.RedumpLib.Data
 
         public static readonly SiteCode DNASDiscID = new("<b>DNAS Disc ID</b>:",
             code: "[T:DNAS]",
-            isCommentCode: true);
-
-        [Obsolete("Use DiscIdentifiersSection.ForeignEditions instead")]
-        public static readonly SiteCode EditionNonLatin = new("<b>Edition (non-Latin)</b>:",
             isCommentCode: true);
 
         public static readonly SiteCode EidosID = new("<b>Eidos ID</b>:",
@@ -157,12 +142,6 @@ namespace SabreTools.RedumpLib.Data
         public static readonly SiteCode FoxInteractiveID = new("<b>Fox Interactive ID</b>:",
             code: "[T:FIID]",
             isCommentCode: true);
-
-        [Obsolete("Use SiteCode.Videos instead")]
-        public static readonly SiteCode GameFootage = new("<b>Game Footage</b>:",
-            code: "[T:GF]",
-            isContentCode: true,
-            isMultiLine: true);
 
         public static readonly SiteCode Games = new("<b>Games</b>:",
             code: "[T:GA]",
@@ -250,11 +229,6 @@ namespace SabreTools.RedumpLib.Data
             code: "[T:P]",
             isContentCode: true,
             isMultiLine: true);
-
-        [Obsolete("Use DiscTag.PCMacHybrid instead")]
-        public static readonly SiteCode PCMacHybrid = new("PC/Mac Hybrid",
-            isBoolean: true,
-            isCommentCode: true);
 
         public static readonly SiteCode PEGIID = new("<b>PEGI ID</b>:",
             isCommentCode: true);
@@ -366,9 +340,6 @@ namespace SabreTools.RedumpLib.Data
             AccoladeID,
             ActivisionID,
             AdditionalBCAData,
-#pragma warning disable CS0618 // Type or member is obsolete
-            AlternativeTitle,
-#pragma warning restore CS0618 // Type or member is obsolete
             AlternativeForeignTitle,
             Applications,
 
@@ -377,9 +348,6 @@ namespace SabreTools.RedumpLib.Data
             BethesdaID,
 
             CDProjektID,
-#pragma warning disable CS0618 // Type or member is obsolete
-            CompatibleOS,
-#pragma warning restore CS0618 // Type or member is obsolete
             CoverID,
 
             DiceMultimedia,
@@ -388,9 +356,6 @@ namespace SabreTools.RedumpLib.Data
             DisneyInteractiveID,
             DNASDiscID,
 
-#pragma warning disable CS0618 // Type or member is obsolete
-            EditionNonLatin,
-#pragma warning restore CS0618 // Type or member is obsolete
             EidosID,
             ElectronicArtsID,
             Extras,
@@ -399,9 +364,6 @@ namespace SabreTools.RedumpLib.Data
             FocusMultimedia,
             FoxInteractiveID,
 
-#pragma warning disable CS0618 // Type or member is obsolete
-            GameFootage,
-#pragma warning restore CS0618 // Type or member is obsolete
             Games,
             Genre,
             GSPSoftware,
@@ -434,9 +396,6 @@ namespace SabreTools.RedumpLib.Data
             OriginID,
 
             Patches,
-#pragma warning disable CS0618 // Type or member is obsolete
-            PCMacHybrid,
-#pragma warning restore CS0618 // Type or member is obsolete
             PEGIID,
             PlayableDemos,
             PonyCanyonID,
