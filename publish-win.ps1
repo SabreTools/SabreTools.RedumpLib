@@ -1,5 +1,6 @@
 # This batch file assumes the following:
 # - .NET 11.0 (or newer) SDK is installed and in PATH
+# - Git is installed and in PATH (optional for latest commit)
 #
 # If any of these are not satisfied, the operation may fail
 # in an unpredictable way and result in an incomplete output.
@@ -41,8 +42,13 @@ if (!(Get-Command -Name dotnet -ErrorAction SilentlyContinue))
 # Set the current directory as a variable
 $BUILD_FOLDER = $PSScriptRoot
 
-# Set the current commit hash
-$COMMIT = git log --pretty=format:"%H" -1
+# Set the current commit hash, if possible
+if ((Get-Command -Name git -ErrorAction SilentlyContinue)) {
+    $COMMIT = git log --pretty=format:"%H" -1
+}
+else {
+    $COMMIT = "dirty"
+}
 
 # Output the selected options
 Write-Host "Selected Options:"
