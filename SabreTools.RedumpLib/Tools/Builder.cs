@@ -670,8 +670,10 @@ namespace SabreTools.RedumpLib.Tools
             text = text.Replace("<b>Disney ID</b>:", SiteCode.DisneyInteractiveID.HTML);
             text = text.Replace("<b>LucasArts ID</b>:", SiteCode.LucasArtsID.Code);
             text = text.Replace("SS version:", SiteCode.SSVersion.HTML);
+#pragma warning disable CS0618 // Type or member is obsolete
             text = text.Replace("XeMID:", SiteCode.XeMID.HTML);
             text = text.Replace("XMID:", SiteCode.XMID.HTML);
+#pragma warning restore CS0618 // Type or member is obsolete
 
             return text;
         }
@@ -694,10 +696,12 @@ namespace SabreTools.RedumpLib.Tools
             // Microsoft Xbox and Xbox 360
             else if (siteCode == SiteCode.SSVersion)
                 return true;
+#pragma warning disable CS0618 // Type or member is obsolete
             else if (siteCode == SiteCode.XMID)
                 return true;
             else if (siteCode == SiteCode.XeMID)
                 return true;
+#pragma warning restore CS0618 // Type or member is obsolete
 
             // Microsoft Xbox One and Series X/S
             if (siteCode == SiteCode.Filename)

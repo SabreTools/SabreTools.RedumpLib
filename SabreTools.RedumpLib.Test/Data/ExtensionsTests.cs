@@ -2081,8 +2081,10 @@ namespace SabreTools.RedumpLib.Test.Data
             SiteCode.SteamAppID,
             SiteCode.TitleID,
             SiteCode.VETSFBID,
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.XeMID,
             SiteCode.XMID,
+#pragma warning restore CS0618 // Type or member is obsolete
 
             // Publisher / Company IDs
             SiteCode.TwoKGamesID,

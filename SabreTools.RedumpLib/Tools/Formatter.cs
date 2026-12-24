@@ -21,8 +21,10 @@ namespace SabreTools.RedumpLib.Tools
             SiteCode.Multisession,
             SiteCode.RingPerfectAudioOffset,
 
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.XMID,
             SiteCode.XeMID,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.SSVersion,
 
             SiteCode.Filename,

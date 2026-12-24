@@ -1,3 +1,5 @@
+using System;
+
 namespace SabreTools.RedumpLib.Data
 {
     /// <summary>
@@ -321,9 +323,11 @@ namespace SabreTools.RedumpLib.Data
             isContentCode: true,
             isMultiLine: true);
 
+        [Obsolete("This is now directly derived from the DMI and will be removed in the next version")]
         public static readonly SiteCode XeMID = new("<b>XeMID</b>:",
             isCommentCode: true);
 
+        [Obsolete("This is now directly derived from the DMI and will be removed in the next version")]
         public static readonly SiteCode XMID = new("<b>XMID</b>:",
             isCommentCode: true);
 
@@ -425,8 +429,10 @@ namespace SabreTools.RedumpLib.Data
             VETSFBID,
             Videos,
 
+#pragma warning disable CS0618 // Type or member is obsolete
             XeMID,
             XMID,
+#pragma warning restore CS0618 // Type or member is obsolete
         ];
 
         #endregion
