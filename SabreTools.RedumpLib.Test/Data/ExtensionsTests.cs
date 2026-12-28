@@ -2069,7 +2069,9 @@ namespace SabreTools.RedumpLib.Test.Data
             SiteCode.Filename,
             SiteCode.Genre,
             SiteCode.HighSierraVolumeDescriptor,
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.InternalName,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.ISBN,
             SiteCode.ISSN,
             SiteCode.Multisession,

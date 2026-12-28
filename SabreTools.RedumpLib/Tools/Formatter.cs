@@ -16,7 +16,9 @@ namespace SabreTools.RedumpLib.Tools
         [
             // Identifying Info
             SiteCode.AlternativeForeignTitle,
+#pragma warning disable CS0618 // Type or member is obsolete
             SiteCode.InternalName,
+#pragma warning restore CS0618 // Type or member is obsolete
             SiteCode.HighSierraVolumeDescriptor,
             SiteCode.Multisession,
             SiteCode.RingPerfectAudioOffset,

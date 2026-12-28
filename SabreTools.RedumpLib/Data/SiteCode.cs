@@ -165,6 +165,7 @@ namespace SabreTools.RedumpLib.Data
             isCommentCode: true,
             isMultiLine: true);
 
+        [Obsolete("This is no longer being tracked and will be removed in the next version")]
         public static readonly SiteCode InternalName = new("<b>Internal Name</b>:",
             isCommentCode: true);
 
@@ -375,7 +376,9 @@ namespace SabreTools.RedumpLib.Data
 
             HighSierraVolumeDescriptor,
 
+#pragma warning disable CS0618 // Type or member is obsolete
             InternalName,
+#pragma warning restore CS0618 // Type or member is obsolete
             InterplayID,
             ISBN,
             ISSN,

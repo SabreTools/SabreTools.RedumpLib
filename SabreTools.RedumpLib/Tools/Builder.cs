@@ -710,8 +710,10 @@ namespace SabreTools.RedumpLib.Tools
                 return true;
 
             // Nintendo Gamecube
+#pragma warning disable CS0618 // Type or member is obsolete
             if (siteCode == SiteCode.InternalName)
                 return true;
+#pragma warning restore CS0618 // Type or member is obsolete
 
             // Protection
             if (siteCode == SiteCode.Protection)
